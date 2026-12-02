@@ -1,3 +1,11 @@
+/**
+ * Regex (anchored by Next as ^...$) for the Accept header values that should get
+ * markdown: text/markdown appears before any text/html and is not q=0.
+ * Used by the beforeFiles rewrite in next.config.mjs.
+ */
+export const MARKDOWN_ACCEPT =
+  "(?:(?!text/html).)*text/markdown(?!\\s*;\\s*q=0(?:\\.0+)?\\s*(?:,|$)).*";
+
 export const PRODUCES = ["text/html", "text/markdown"];
 
 /**

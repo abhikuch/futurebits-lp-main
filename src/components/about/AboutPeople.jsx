@@ -49,7 +49,7 @@ export default function AboutPeople() {
 
         <MotionFadeIn delay={0.1}>
           <p className="mt-8 max-w-2xl text-pretty text-sm leading-relaxed text-white/60 sm:text-base">
-            {ABOUT_PEOPLE.studio}
+            {ABOUT_PEOPLE.founder} {ABOUT_PEOPLE.studio}
           </p>
         </MotionFadeIn>
       </Container>

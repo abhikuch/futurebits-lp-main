@@ -20,16 +20,16 @@ export const SITE_URL = "https://www.futurebits.tech";
  * Bump this when indexed copy or route inventory changes.
  * Never use `new Date()` in the sitemap — crawlers treat that as a full-site rewrite.
  */
-export const CONTENT_UPDATED_AT = "2026-09-05";
+export const CONTENT_UPDATED_AT = "2026-12-02";
 
 export const COMPANY = {
   name: "Futurebits",
   legalName: "Futurebits Technologies",
-  tagline: "Design, AI, and automation. Built by one team.",
+  tagline: "Futurebits gets AI pilots and manual workflows into production for UAE and Gulf teams.",
   email: "admin@futurebits.tech",
   phone: "+971585165671",
   phoneDisplay: "+971 58 516 5671",
-  founderName: "Futurebits Team",
+  founderName: "Abhimanyu Kucheria",
   founded: "2023",
 };
 

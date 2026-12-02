@@ -61,6 +61,19 @@ function defaultOffer(url) {
   };
 }
 
+export const FOUNDER_ID = `${SITE_URL}/about#founder`;
+
+export function founderPersonJsonLd() {
+  return {
+    "@type": "Person",
+    "@id": FOUNDER_ID,
+    name: COMPANY.founderName,
+    jobTitle: "Founder",
+    url: pageUrl("/about"),
+    worksFor: { "@id": ORGANIZATION_ID },
+  };
+}
+
 export function organizationJsonLd() {
   return {
     "@context": "https://schema.org",
@@ -72,6 +85,7 @@ export function organizationJsonLd() {
     email: COMPANY.email,
     telephone: COMPANY.phone,
     foundingDate: COMPANY.founded,
+    founder: founderPersonJsonLd(),
     description: COMPANY.tagline,
     logo: {
       "@type": "ImageObject",
@@ -546,6 +560,7 @@ export function articleJsonLd(post) {
     dateModified: post.updatedAt ?? post.publishedAt,
     author: {
       "@type": "Person",
+      ...(BLOG_AUTHOR.name === COMPANY.founderName ? { "@id": FOUNDER_ID } : {}),
       name: BLOG_AUTHOR.name,
       url: pageUrl(BLOG_AUTHOR.href),
       worksFor: { "@id": ORGANIZATION_ID },

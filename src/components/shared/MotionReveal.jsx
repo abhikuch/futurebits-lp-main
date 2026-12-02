@@ -21,6 +21,7 @@ export function MotionFadeIn({
   return (
     <MotionTag
       className={className}
+      data-reveal=""
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: MOTION.viewportAmount }}
@@ -50,6 +51,7 @@ export function MotionStagger({
     <MotionTag
       className={className}
       aria-label={ariaLabel}
+      data-reveal=""
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: MOTION.viewportAmount }}
@@ -74,7 +76,7 @@ export function MotionStaggerItem({
   const MotionTag = motion[as] ?? motion.div;
 
   return (
-    <MotionTag className={className} variants={MOTION_VARIANTS.staggerItem}>
+    <MotionTag className={className} data-reveal="" variants={MOTION_VARIANTS.staggerItem}>
       {children}
     </MotionTag>
   );

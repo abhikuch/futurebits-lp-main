@@ -8,7 +8,7 @@ import {
 import { getUaeServicePath, isUaeServiceIndexed } from "@/content/uae";
 
 /** Frozen lastmod — do not stamp deploy time on every build. */
-export const SITEMAP_FROZEN_LASTMOD = "2026-09-05";
+export const SITEMAP_FROZEN_LASTMOD = "2026-12-02";
 
 const PRIORITY = {
   home: 1.0,

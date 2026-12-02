@@ -162,6 +162,7 @@ export const ABOUT_PEOPLE = {
     "I lead AI at Futurebits. My work covers retrieval, agents, and evals for operations, support, and product teams, alongside LLM behavior research, healthcare AI, and applied modelling.",
     "We take on AI work with a defined workflow and a way to check whether it helped. Sometimes that review points to a simpler automation.",
   ],
+  founder: `${COMPANY.name} was founded in ${COMPANY.founded} by ${COMPANY.founderName}.`,
   studio:
     "The studio is a small group of roughly a dozen people across design, engineering, and markets. Each engagement has a named counterpart who stays close to the work.",
 };
@@ -175,7 +176,7 @@ export function getAboutMarkdown({ title, description, siteUrl, path }) {
     `Canonical URL: ${siteUrl}${path}`,
     "",
     "## Studio",
-    `${COMPANY.name} is a roughly dozen-person studio founded in ${COMPANY.founded}, working across production AI, trading infrastructure, and product design.`,
+    `${COMPANY.tagline} ${COMPANY.name} is a roughly dozen-person studio founded in ${COMPANY.founded} by ${COMPANY.founderName}, working across production AI, trading infrastructure, and product design.`,
     "",
     "## Three rooms",
     `- [AI](${siteUrl}/ai): production AI — retrieval, agents, automations, evals.`,
