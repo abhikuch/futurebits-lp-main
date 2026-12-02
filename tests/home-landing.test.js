@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import { BANNED_PHRASES } from "../src/content/content-voice.js";
-import { getHomeQuotes, HOME_BELIEFS, HOME_CAL, HOME_CLOSE, HOME_FIT, HOME_HERO, HOME_OFFERS, HOME_PROOF, HOME_TRACKS, HOME_TRACKS_INTRO } from "../src/content/home.js";
+import { getHomeQuotes, HOME_BELIEFS, HOME_CAL, HOME_CLOSE, HOME_FIT, HOME_HERO, HOME_OFFERS, HOME_PROOF, HOME_TRACKS, HOME_TRACKS_INTRO, HOME_WORK } from "../src/content/home.js";
 import { buildRouteMetadata, ROUTES } from "../src/config/site.js";
 import { getMarkdownForPath } from "../src/lib/agent-markdown.js";
 
@@ -39,6 +39,12 @@ describe("home editorial landing", () => {
     assert.equal(HOME_OFFERS.marketsNote.href, "/markets");
   });
 
+  it("lists real shipped products with live links", () => {
+    assert.deepEqual(HOME_WORK.items.map((item) => new URL(item.href).hostname), ["raspond.com", "knowyourpms.com", "mynella.app", "iamclearmind.com", "secondstreet.fund"]);
+    const result = getMarkdownForPath("/");
+    for (const item of HOME_WORK.items) assert.ok(result.body.includes(item.summary), item.name);
+  });
+
   it("shows client proof on the homepage", () => {
     const quotes = getHomeQuotes();
     assert.equal(quotes.length, HOME_PROOF.authors.length);
@@ -58,7 +64,7 @@ describe("home editorial landing", () => {
   });
 
   it("follows the site voice", () => {
-    const text = collectCopy({ HOME_HERO, HOME_OFFERS, HOME_PROOF, HOME_TRACKS_INTRO, HOME_TRACKS, HOME_BELIEFS, HOME_FIT, HOME_CLOSE }).join("\n");
+    const text = collectCopy({ HOME_HERO, HOME_OFFERS, HOME_WORK, HOME_PROOF, HOME_TRACKS_INTRO, HOME_TRACKS, HOME_BELIEFS, HOME_FIT, HOME_CLOSE }).join("\n");
     for (const pattern of BANNED_PHRASES) {
       pattern.lastIndex = 0;
       assert.equal(pattern.test(text), false, `banned voice matched ${pattern}`);
@@ -76,7 +82,7 @@ describe("home editorial landing", () => {
   });
 
   it("is server-rendered and contains no home WebGL path", () => {
-    const files = ["src/app/page.jsx", "src/components/home/HomeHero.jsx", "src/components/home/HomeOffers.jsx", "src/components/home/HomeProof.jsx", "src/components/home/HomeTracks.jsx", "src/components/home/HomeTrackChapter.jsx", "src/components/home/HomeBeliefs.jsx", "src/components/home/HomeClose.jsx"];
+    const files = ["src/app/page.jsx", "src/components/home/HomeHero.jsx", "src/components/home/HomeOffers.jsx", "src/components/home/HomeWork.jsx", "src/components/home/HomeProof.jsx", "src/components/home/HomeTracks.jsx", "src/components/home/HomeTrackChapter.jsx", "src/components/home/HomeBeliefs.jsx", "src/components/home/HomeClose.jsx"];
     for (const file of files) {
       const text = source(file);
       assert.doesNotMatch(text, /"use client"|WebGL|<canvas|from\s+["']three/i);
