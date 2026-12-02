@@ -9,6 +9,7 @@ import {
   HOME_PROOF,
   HOME_TRACKS,
   HOME_TRACKS_INTRO,
+  HOME_WORK,
   getHomeQuotes,
 } from "@/content/home";
 import { FREE_RESOURCES } from "@/content/link-building";
@@ -108,6 +109,11 @@ function routeMarkdown(path) {
 
     lines.push(
       `${HOME_OFFERS.marketsNote.text} [${HOME_OFFERS.marketsNote.label}](${SITE_URL}${HOME_OFFERS.marketsNote.href})`,
+      "",
+      `## ${HOME_WORK.title}`,
+      HOME_WORK.lede,
+      "",
+      ...HOME_WORK.items.map((item) => `- [${item.name}](${item.href}) (${item.area}): ${item.summary}`),
       "",
       `## ${HOME_PROOF.title}`,
       ...getHomeQuotes().map((item) => `> ${item.content}\n> — ${item.author}, ${item.position}\n`),

@@ -6,6 +6,7 @@ import {
   SITE_URL,
   SOCIAL,
 } from "@/config/site";
+import { BLOG_AUTHOR } from "@/content/blog";
 import { GULF, getGulfPage } from "@/content/gulf";
 import { AREA_SERVED, getUaePage, UAE } from "@/content/uae";
 
@@ -544,9 +545,10 @@ export function articleJsonLd(post) {
     datePublished: post.publishedAt,
     dateModified: post.updatedAt ?? post.publishedAt,
     author: {
-      "@type": "Organization",
-      "@id": ORGANIZATION_ID,
-      name: COMPANY.name,
+      "@type": "Person",
+      name: BLOG_AUTHOR.name,
+      url: pageUrl(BLOG_AUTHOR.href),
+      worksFor: { "@id": ORGANIZATION_ID },
     },
     publisher: {
       "@type": "Organization",

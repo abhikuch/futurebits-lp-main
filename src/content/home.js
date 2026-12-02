@@ -65,6 +65,19 @@ export const HOME_OFFERS = {
   marketsNote: { text: "Running a trading system? Ask for a Trading System Health Check covering latency, failure modes, and broker API risk.", label: "See Markets", href: ROUTES.markets.path },
 };
 
+export const HOME_WORK = {
+  kicker: "Selected work",
+  title: "Products we have built.",
+  lede: "Live products across AI, consumer apps, and investment platforms. Visit any of them to see the work as their customers do.",
+  items: [
+    { id: "raspond", name: "Raspond", href: "https://raspond.com", area: "AI product", summary: "RFP response software for bid and proposal teams. It runs the full bid lifecycle in one place, and its AI drafts answers from the team's approved library instead of the open web." },
+    { id: "knowyourpms", name: "Know Your PMS", href: "https://knowyourpms.com", area: "Markets data", summary: "Independent research on SEBI-registered Portfolio Management Services in India, with a screener, leaderboards, side-by-side comparison, and monthly reports built from SEBI filings." },
+    { id: "nella", name: "nella", href: "https://mynella.app", area: "Consumer app", summary: "A beauty intelligence app that tracks treatments, products, and costs, orders morning and evening routines with product-conflict checks, and guides day-by-day aftercare." },
+    { id: "clearmind", name: "Clearmind", href: "https://iamclearmind.com", area: "Investment firm", summary: "The site for a Pune-based, SEBI-registered portfolio manager and research analyst, presenting four investment strategies to around 200 investing families." },
+    { id: "secondstreet", name: "Second Street", href: "https://secondstreet.fund", area: "Global fund", summary: "A Mauritius-based fund running systematic portfolios across India, the US, and global markets for accredited investors." },
+  ],
+};
+
 export const HOME_PROOF = {
   kicker: "From the people we work with",
   title: "Teams come back because the work keeps running.",

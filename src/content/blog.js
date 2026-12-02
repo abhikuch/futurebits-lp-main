@@ -4,8 +4,8 @@ import { lintBlogPost } from "@/content/content-voice";
 
 const WORDS_PER_MINUTE = 220;
 
-/** Byline shown on every post. Swap in a named person (with an /about anchor) when one owns the posts. */
-export const BLOG_AUTHOR = { name: "The Futurebits team", href: "/about" };
+/** Byline and schema.org author for every post. */
+export const BLOG_AUTHOR = { name: "Abhimanyu Kucheria", href: "/about" };
 
 const CATEGORY_OG_TRACK = { AI: "ai", Design: "design" };
 

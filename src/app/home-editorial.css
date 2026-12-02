@@ -1018,6 +1018,101 @@
   text-underline-offset: 0.2em;
 }
 
+/* Selected work */
+.fb-home-work {
+  padding-block: 5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.fb-work-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.fb-work-card {
+  grid-column: span 2;
+}
+
+.fb-work-card:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+
+.fb-work-card a {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  padding: 1.6rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.01));
+  transition: border-color 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.3s;
+}
+
+.fb-work-card a:hover,
+.fb-work-card a:focus-visible {
+  border-color: rgba(1, 176, 234, 0.5);
+  outline: none;
+  transform: translateY(-3px);
+}
+
+.fb-work-area {
+  color: #9fe6ff;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.fb-work-card h3 {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0.9rem;
+  font-family: var(--font-montserrat), sans-serif;
+  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.fb-work-card h3 span {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1rem;
+}
+
+.fb-work-summary {
+  margin-top: 0.75rem;
+  color: rgba(255, 255, 255, 0.76);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.fb-work-host {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  color: rgba(255, 255, 255, 0.64);
+  font-size: 0.78rem;
+}
+
+@media (min-width: 640px) {
+  .fb-home-work {
+    padding-block: 7rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .fb-work-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .fb-work-card,
+  .fb-work-card:nth-child(-n + 2) {
+    grid-column: auto;
+  }
+}
+
 /* Testimonials bento */
 .fb-quote-bento {
   display: grid;
@@ -1453,7 +1548,8 @@
   .fb-practice-actions a,
   .fb-home-close-foot > a,
   .fb-offer,
-  .fb-offer-foot a {
+  .fb-offer-foot a,
+  .fb-work-card a {
     transition: none;
   }
 }
