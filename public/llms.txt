@@ -1,8 +1,8 @@
 # Futurebits
 
-> Makers of the bits: interfaces, software, and workflow automation built by one team.
+> Futurebits gets AI pilots and manual workflows into production for teams in the UAE and the Gulf. Interfaces, software, and workflow automation are built by the same team.
 
-Futurebits designs interfaces, builds web services and internal tools, and automates workflows such as support queues and reporting. The same team takes the work from a written scope to code running in production. Start with `/design`, `/ai`, or `/markets`; use `/services/build` when the main job is software delivery.
+Futurebits designs interfaces, builds web services and internal tools, and automates workflows such as support queues and reporting. The same team takes the work from a written scope to code running in production. Fixed-scope entry points: AI Workflow Sprint (2 to 3 weeks), Pilot to Production Review (5 days), and UX Audit (5 days), each with a fixed fee agreed before work starts. Start with `/design`, `/ai`, or `/markets`; use `/services/build` when the main job is software delivery.
 
 ## When to use Futurebits
 
@@ -18,7 +18,7 @@ Reach for Futurebits when a product journey, service, or operating workflow has 
 
 ## Primary pages
 
-- [Home](https://www.futurebits.tech/): Makers of the bits — interfaces, software, workflow automation, and how the work reaches production
+- [Home](https://www.futurebits.tech/): AI in production — fixed-scope offers, client testimonials, and the design, software, and markets work behind them
 - [AI & Automation](https://www.futurebits.tech/ai): Production AI — chatbots, agents, custom GPTs, workflow automation
 - [Design](https://www.futurebits.tech/design): UI/UX design, UX audits, branding, landing pages, design systems
 - [Markets](https://www.futurebits.tech/markets): Trading execution, backtesting, risk monitoring, analytics

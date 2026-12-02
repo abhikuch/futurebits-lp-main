@@ -36,11 +36,12 @@ export function MotionStagger({
   children,
   className = "",
   as = "div",
+  "aria-label": ariaLabel,
 }) {
   const reduceMotion = useReducedMotion();
   if (reduceMotion) {
     const Tag = as === "ul" ? "ul" : "div";
-    return <Tag className={className}>{children}</Tag>;
+    return <Tag className={className} aria-label={ariaLabel}>{children}</Tag>;
   }
 
   const MotionTag = motion[as] ?? motion.div;
@@ -48,6 +49,7 @@ export function MotionStagger({
   return (
     <MotionTag
       className={className}
+      aria-label={ariaLabel}
       initial="hidden"
       whileInView="show"
       viewport={{ once: true, amount: MOTION.viewportAmount }}

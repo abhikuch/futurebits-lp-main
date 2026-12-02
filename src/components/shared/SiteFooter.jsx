@@ -64,7 +64,7 @@ export default function SiteFooter({
             <p className="mt-4 text-sm text-white/60">
               {COMPANY.email}
               <br />
-              <a href={`tel:${COMPANY.phone}`} className="transition hover:text-white">
+              <a href={`tel:${COMPANY.phone}`} className="inline-flex min-h-11 items-center transition hover:text-white lg:min-h-0">
                 {COMPANY.phoneDisplay ?? COMPANY.phone}
               </a>
             </p>
@@ -74,10 +74,10 @@ export default function SiteFooter({
             <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-white/90">
               Explore
             </h2>
-            <ul className="mt-4 space-y-3 text-[13px] leading-6 text-white/70 sm:text-sm">
+            <ul className="mt-2 lg:mt-4 lg:space-y-3 text-[13px] leading-6 text-white/70 sm:text-sm">
               {EXPLORE_LINKS.map((item) => (
                 <li key={item.label}>
-                  <Link href={item.url} className="transition hover:text-white">
+                  <Link href={item.url} className="inline-flex min-h-11 items-center transition hover:text-white lg:min-h-0">
                     {item.label}
                   </Link>
                 </li>
@@ -89,10 +89,10 @@ export default function SiteFooter({
             <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-white/90">
               Services
             </h2>
-            <ul className="mt-4 space-y-3 text-[13px] leading-6 text-white/70 sm:text-sm">
+            <ul className="mt-2 lg:mt-4 lg:space-y-3 text-[13px] leading-6 text-white/70 sm:text-sm">
               {SERVICE_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="transition hover:text-white">
+                  <Link href={link.href} className="inline-flex min-h-11 items-center transition hover:text-white lg:min-h-0">
                     {link.label}
                   </Link>
                 </li>
@@ -104,12 +104,12 @@ export default function SiteFooter({
             <h2 className="text-sm font-semibold uppercase tracking-[0.12em] text-white/90">
               Connect
             </h2>
-            <div className="mt-4 flex items-center gap-4">
+            <div className="mt-4 flex items-center gap-6 pl-3 lg:gap-4 lg:pl-0">
               <Link
                 href={SOCIAL.twitter}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/75 transition hover:text-white"
+                className="-m-3 inline-flex h-11 w-11 items-center justify-center text-white/75 transition hover:text-white lg:m-0 lg:h-auto lg:w-auto"
                 aria-label="Futurebits on X"
               >
                 <IconX className="h-5 w-5" />
@@ -118,14 +118,14 @@ export default function SiteFooter({
                 href={SOCIAL.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/75 transition hover:text-white"
+                className="-m-3 inline-flex h-11 w-11 items-center justify-center text-white/75 transition hover:text-white lg:m-0 lg:h-auto lg:w-auto"
                 aria-label="Futurebits on LinkedIn"
               >
                 <IconLinkedin className="h-5 w-5" />
               </Link>
               <Link
                 href={`mailto:${COMPANY.email}`}
-                className="text-white/75 transition hover:text-white"
+                className="-m-3 inline-flex h-11 w-11 items-center justify-center text-white/75 transition hover:text-white lg:m-0 lg:h-auto lg:w-auto"
                 aria-label="Email Futurebits"
               >
                 <Mail className="h-6 w-6" aria-hidden />
@@ -134,7 +134,7 @@ export default function SiteFooter({
                 href={SOCIAL.dribbble}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/75 transition hover:text-white"
+                className="-m-3 inline-flex h-11 w-11 items-center justify-center text-white/75 transition hover:text-white lg:m-0 lg:h-auto lg:w-auto"
                 aria-label="Futurebits on Dribbble"
               >
                 <IconDribbble className="h-5 w-5" />
@@ -143,16 +143,16 @@ export default function SiteFooter({
                 href={SOCIAL.behance}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-white/75 transition hover:text-white"
+                className="-m-3 inline-flex h-11 w-11 items-center justify-center text-white/75 transition hover:text-white lg:m-0 lg:h-auto lg:w-auto"
                 aria-label="Futurebits on Behance"
               >
                 <IconBehance className="h-5 w-5" />
               </Link>
             </div>
-            <ul className="mt-5 space-y-3 text-[13px] leading-6 text-white/70 sm:text-sm">
+            <ul className="mt-3 lg:mt-5 lg:space-y-3 text-[13px] leading-6 text-white/70 sm:text-sm">
               {LEGAL_LINKS.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="transition hover:text-white">
+                  <Link href={link.href} className="inline-flex min-h-11 items-center transition hover:text-white lg:min-h-0">
                     {link.label}
                   </Link>
                 </li>
@@ -161,7 +161,7 @@ export default function SiteFooter({
                 <button
                   type="button"
                   onClick={openConsentBanner}
-                  className="transition hover:text-white"
+                  className="inline-flex min-h-11 items-center transition hover:text-white lg:min-h-0"
                 >
                   Cookie settings
                 </button>

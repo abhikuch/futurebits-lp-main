@@ -16,9 +16,9 @@ describe("agent markdown", () => {
   it("returns studio-cover markdown for home", () => {
     const result = getMarkdownForPath("/");
     assert.ok(result);
-    assert.match(result.body, /Makers of the bits/);
-    assert.match(result.body, /We make the bits your business runs on/);
-    assert.match(result.body, /What needs to work next/);
+    assert.match(result.body, /AI in production/);
+    assert.match(result.body, /Get your AI out of the pilot and into production/);
+    assert.match(result.body, /AI Workflow Sprint/);
     assert.match(result.body, /Areas of work/);
     assert.match(result.body, /From scope to production/);
     assert.match(result.body, /Book a call/);

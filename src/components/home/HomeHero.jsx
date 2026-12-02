@@ -25,25 +25,19 @@ export default function HomeHero() {
             <Link href={HOME_CAL.hero} target="_blank" rel="noopener noreferrer" data-home-cta="hero" className="fb-editorial-primary">
               {HOME_HERO.primaryCta}<span aria-hidden="true">↗</span>
             </Link>
-            <Link href="#tracks" className="fb-editorial-secondary">
+            <Link href="#offers" className="fb-editorial-secondary">
               {HOME_HERO.secondaryCta}<span aria-hidden="true">↓</span>
             </Link>
           </div>
         </div>
-        <nav aria-label="What Futurebits makes" className="fb-editorial-index">
-          <p className="fb-home-index-label">Design / Software / Automation</p>
-          <ol>
-            {HOME_HERO.index.map((item) => (
-              <li key={item.n}>
-                <Link href={item.href}>
-                  <span className="fb-editorial-index-number">{item.n}</span>
-                  <span className="fb-editorial-index-copy"><strong>{item.label}</strong><small>{item.line}</small></span>
-                  <span aria-hidden="true">↗</span>
-                </Link>
-              </li>
-            ))}
-          </ol>
-        </nav>
+        <dl aria-label="Futurebits track record" className="fb-home-proof-strip">
+          {HOME_HERO.proof.map((item) => (
+            <div key={item.label}>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

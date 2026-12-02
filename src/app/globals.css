@@ -367,7 +367,7 @@
     background: var(--fb-nav-accent, #ffffff);
   }
   .fb-nav-cta {
-    @apply inline-flex h-9 items-center justify-center rounded-full bg-white px-3.5 text-xs font-semibold text-[#060618] transition hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060618] sm:h-10 sm:px-5 sm:text-[13px];
+    @apply inline-flex h-11 items-center justify-center rounded-full bg-white px-4 text-xs font-semibold text-[#060618] transition hover:bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060618] sm:h-10 sm:px-5 sm:text-[13px];
   }
   .fb-nav-icon-button {
     @apply inline-flex h-11 w-11 items-center justify-center rounded-sm text-white/80 transition hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#060618];
@@ -405,7 +405,7 @@
     padding-left: 0.75rem;
   }
   .fb-nav-overflow-link {
-    @apply inline-flex h-10 items-center text-[13px] text-white/50 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70;
+    @apply inline-flex h-11 items-center text-[13px] text-white/70 transition-colors duration-200 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70;
   }
 }
 

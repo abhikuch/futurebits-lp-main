@@ -108,7 +108,7 @@ describe("SEO footprint", () => {
     assert.doesNotMatch(home, /Browse all services/);
     assert.doesNotMatch(home, /browse every service we ship/);
     assert.match(home, /Book a call/);
-    assert.match(home, /href="#tracks"/);
+    assert.match(home, /href="#offers"/);
     assert.doesNotMatch(home, /viewAllHref="\/services"/);
   });
 

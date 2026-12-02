@@ -1,4 +1,6 @@
-import { CONTENT_SECURITY_POLICY } from "./src/lib/csp.js";
+import { buildContentSecurityPolicy } from "./src/lib/csp.js";
+
+const isDev = process.env.NODE_ENV !== "production";
 
 /** @type {import('next').NextConfig} */
 const securityHeaders = [
@@ -13,7 +15,7 @@ const securityHeaders = [
     key: "Strict-Transport-Security",
     value: "max-age=63072000; includeSubDomains; preload",
   },
-  { key: "Content-Security-Policy", value: CONTENT_SECURITY_POLICY },
+  { key: "Content-Security-Policy", value: buildContentSecurityPolicy({ dev: isDev }) },
 ];
 
 const nextConfig = {
