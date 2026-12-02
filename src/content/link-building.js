@@ -14,8 +14,8 @@ export const DIRECTORY_PROFILE = {
   teamSize: "10 - 49",
   locations: ["Dubai, UAE", "Remote", "Worldwide"],
   shortDescription:
-    "Futurebits is a design and engineering studio delivering AI automation, UI/UX design, software development, and trading infrastructure for ambitious teams worldwide.",
-  longDescription: `Futurebits Technologies is a design and engineering studio focused on production outcomes, not slide decks. We work across three tracks:
+    `${COMPANY.tagline} Founded in ${COMPANY.founded} by ${COMPANY.founderName}, with product design and trading infrastructure from the same team.`,
+  longDescription: `${COMPANY.tagline} Futurebits Technologies was founded in ${COMPANY.founded} by ${COMPANY.founderName} and works across three tracks:
 
 AI & Automation: chatbots, custom GPTs, RAG knowledge bases, AI agents, workflow automation, and content generation systems built with evals and guardrails.
 

@@ -33,13 +33,16 @@ const montserrat = Montserrat({
   preload: false,
 });
 
+const DEFAULT_TITLE = "Futurebits | Get your AI pilot into production";
+const DEFAULT_DESCRIPTION = `${COMPANY.tagline} Fixed-scope offers, a fixed fee agreed up front, and a team that runs what it ships.`;
+
 export const metadata = {
   title: {
-    default: "Futurebits | Design, AI, and Automation",
+    default: DEFAULT_TITLE,
     template: "%s",
   },
   description:
-    "Futurebits is a design and engineering studio across AI systems, trading infrastructure, and product design with frontend delivery.",
+    DEFAULT_DESCRIPTION,
   keywords: [
     "AI automation",
     "product design and development",
@@ -54,9 +57,9 @@ export const metadata = {
     type: "website",
     url: SITE_URL,
     siteName: COMPANY.name,
-    title: "Futurebits | Design, AI, and Automation",
+    title: DEFAULT_TITLE,
     description:
-      "Futurebits is a design and engineering studio across AI systems, trading infrastructure, and product design with frontend delivery.",
+      DEFAULT_DESCRIPTION,
     images: [
       {
         url: DEFAULT_OG_IMAGE,
@@ -71,9 +74,9 @@ export const metadata = {
     card: "summary_large_image",
     site: SOCIAL.twitterHandle,
     creator: SOCIAL.twitterHandle,
-    title: "Futurebits | Design, AI, and Automation",
+    title: DEFAULT_TITLE,
     description:
-      "Futurebits is a design and engineering studio across AI systems, trading infrastructure, and product design with frontend delivery.",
+      DEFAULT_DESCRIPTION,
     images: [DEFAULT_OG_IMAGE],
   },
   icons: {
@@ -102,6 +105,12 @@ export default function RootLayout({ children }) {
         <link rel="me" href="https://www.linkedin.com/company/futurebitstech/" />
         <link rel="me" href="https://www.behance.net/futurebits" />
         <link rel="me" href="https://dribbble.com/futurebits" />
+        {/* Scroll reveals start at opacity 0 and need JS; show them when JS is off. */}
+        <noscript
+          dangerouslySetInnerHTML={{
+            __html: "<style>[data-reveal]{opacity:1!important;transform:none!important}</style>",
+          }}
+        />
       </head>
       <body className="antialiased font-poppins">
         <a className="sr-only-focusable" href="#main-content">

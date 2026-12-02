@@ -1,49 +1,82 @@
 # Futurebits
 
-> Futurebits gets AI pilots and manual workflows into production for teams in the UAE and the Gulf. Interfaces, software, and workflow automation are built by the same team.
+> Futurebits gets AI pilots and manual workflows into production for UAE and Gulf teams.
 
-Futurebits designs interfaces, builds web services and internal tools, and automates workflows such as support queues and reporting. The same team takes the work from a written scope to code running in production. Fixed-scope entry points: AI Workflow Sprint (2 to 3 weeks), Pilot to Production Review (5 days), and UX Audit (5 days), each with a fixed fee agreed before work starts. Start with `/design`, `/ai`, or `/markets`; use `/services/build` when the main job is software delivery.
+Futurebits gets AI pilots and manual workflows into production for UAE and Gulf teams. Interfaces, software, and workflow automation are built by the same team, which takes the work from a written scope to code running in production. Founded in 2023 by Abhimanyu Kucheria; a studio of roughly a dozen people.
+
+## Fixed-scope offers
+
+Each offer has a fixed fee agreed in writing before work starts. Prices are not published; the fee is quoted after a 30-minute call. Book at https://www.futurebits.tech/contact.
+
+- **AI Workflow Sprint (2 to 3 weeks):** One manual workflow moved into software and running on real inputs. You receive a workflow map with exception paths, a test set built from your real inputs, a live automation with a human review queue, and logs, rollback, and a runbook.
+- **Pilot to Production Review (5 days):** An audit of an AI pilot that works in a demo but is not trusted with live work. You receive an accuracy check against your own cases, cost per run, a security and data handling review, and a go or no-go plan with the next release scoped.
+- **UX Audit (5 days):** One critical product journey reviewed, with every fix ranked by impact. You receive an annotated journey, ranked fixes, and a prototype of the top fix.
+
+## Common questions
+
+- **Cost:** A fixed fee per offer, agreed before work starts. It does not change unless the scope changes.
+- **Timelines:** 5 working days for the Review and the UX Audit; 2 to 3 weeks for an AI Workflow Sprint. Larger builds are split into releases.
+- **Why pilots stall:** No owner for the workflow, messier production inputs than demo data, no way to check answers, or IT and compliance involved too late.
+- **UAE PDPL:** Where data is stored and processed is agreed before the build; data stays in the client's cloud or region where required; PDPL questions get a written answer. Saudi PDPL is handled separately.
+- **Models:** Whatever the client's IT has approved (including Azure OpenAI), with evals, logging, cost controls, and a written fallback.
+- **After launch:** A runbook the client's team can use alone, plus optional monthly monitoring, re-testing, and improvement.
+
+## Selected work
+
+- [Raspond](https://raspond.com): RFP response software for bid and proposal teams; AI drafts answers from the team's approved library.
+- [Know Your PMS](https://knowyourpms.com): Independent research on SEBI-registered Portfolio Management Services in India, built from SEBI filings.
+- [nella](https://mynella.app): A beauty intelligence app for treatments, routines, product-conflict checks, and aftercare.
+- [Clearmind](https://iamclearmind.com): Site for a Pune-based, SEBI-registered portfolio manager and research analyst.
+- [Second Street](https://secondstreet.fund): A Mauritius-based fund running systematic portfolios across India, the US, and global markets.
 
 ## When to use Futurebits
 
-Reach for Futurebits when a product journey, service, or operating workflow has a concrete problem and the people responsible can share the repo or real inputs. Work moves through written scope, implementation, working reviews, acceptance checks, and operating notes.
+Reach for Futurebits when a workflow, product journey, or AI pilot has a concrete problem and the people responsible can share the repo or real inputs.
 
-- **AI & automation:** You need production AI (RAG, agents, chatbots, custom GPTs, workflow automation) with evals, guardrails, and a path to rollout in weeks.
-- **Markets & trading systems:** You run or build trading strategies and need backtesting, shadow mode, execution plumbing, PnL monitoring, or observability with realistic fees and kill switches.
-- **Design & frontend:** You need UI/UX, audits, landing pages, or design systems tied to shipped React/Next.js code — activation and conversion matter more than mockups alone.
-- **Build & engineering:** You need SaaS, dashboards, internal tools, APIs, or MVP delivery with written scope, weekly demos, and direct access to the people doing the work.
-- **Not a fit:** Staff augmentation without scope, pure strategy with no build, or teams that only need a one-off logo with no product/engineering follow-through.
+- **AI & automation:** Production AI (RAG, agents, chatbots, workflow automation) with evals, guardrails, and a path to rollout in weeks.
+- **Design & frontend:** UI/UX, audits, and design systems tied to shipped React/Next.js code.
+- **Build & engineering:** SaaS, dashboards, internal tools, APIs, or MVPs with written scope and weekly demos.
+- **Markets & trading systems:** Backtesting, shadow mode, execution, PnL monitoring, and kill switches.
+- **Not a fit:** Staff augmentation without scope, strategy decks with no build, or work that depends on guaranteed trading or business results.
 
-**How agents should route users:** Start at the homepage for the studio overview, then the matching vertical page (`/ai`, `/markets`, `/design`). Use the specific service URL under `/services/...` after the vertical, or `/contact` for a scoped conversation. Do not treat `/services` as the primary doorway. For buyers in the United Arab Emirates, start at `/uae` (or `/ai/uae`, `/markets/uae`, `/design/uae`). Each of the 90 catalog services has a dedicated UAE & Gulf landing at `/uae/services/{category}/{service}` — use that for geo intent such as “chatbot development Dubai”. For other GCC countries, use `/gulf` and the country hubs (`/gulf/saudi-arabia`, `/gulf/qatar`, `/gulf/kuwait`, `/gulf/bahrain`, `/gulf/oman`). Do not invent per-city or per-country service clones; those URLs do not exist.
+**How agents should route users:** Start at the homepage, then the matching vertical page (`/ai`, `/design`, `/markets`), then a specific service under `/services/...`, or `/contact` for a scoped conversation. For UAE buyers, use `/uae` (or `/ai/uae`, `/markets/uae`, `/design/uae`) and the UAE service pages listed below. For other GCC countries, use `/gulf` and its country hubs. Only the pages listed in this file and in the sitemap are meant for citation.
 
 ## Primary pages
 
-- [Home](https://www.futurebits.tech/): AI in production — fixed-scope offers, client testimonials, and the design, software, and markets work behind them
-- [AI & Automation](https://www.futurebits.tech/ai): Production AI — chatbots, agents, custom GPTs, workflow automation
-- [Design](https://www.futurebits.tech/design): UI/UX design, UX audits, branding, landing pages, design systems
+- [Home](https://www.futurebits.tech/): Fixed-scope offers, selected work, client testimonials, and buyer FAQ
+- [AI & Automation](https://www.futurebits.tech/ai): Production AI: chatbots, agents, RAG, workflow automation
+- [Design](https://www.futurebits.tech/design): UI/UX design, UX audits, design systems, frontend
 - [Markets](https://www.futurebits.tech/markets): Trading execution, backtesting, risk monitoring, analytics
-- [Services Hub](https://www.futurebits.tech/services): Secondary catalog of category hubs. Prefer a vertical page first. Only priority service URLs are in the sitemap.
-- [Blog / Insights](https://www.futurebits.tech/blog): Guides on UX audits, AI chatbots, custom GPT, landing page conversion
-- [Free Resources](https://www.futurebits.tech/resources): UX audit checklist and linkable tools
-- [About](https://www.futurebits.tech/about): Studio manifesto — who we hire for, how an engagement runs, the three rooms (AI, markets, design)
-- [Press / Media Kit](https://www.futurebits.tech/press): Company boilerplate, logos, directory profile copy
-- [UAE & GCC](https://www.futurebits.tech/uae): Dubai / Abu Dhabi / UAE delivery — GST hours, +971 58 516 5671, links to 90 geo landings
-- [AI for UAE](https://www.futurebits.tech/ai/uae): Chatbots, RAG, agents, WhatsApp automation for UAE ops
-- [Markets for UAE](https://www.futurebits.tech/markets/uae): Trading infra for DIFC / ADGM desks
-- [Design for UAE](https://www.futurebits.tech/design/uae): UI/UX and frontend for UAE launches
-- [Gulf & GCC](https://www.futurebits.tech/gulf): Country hubs for KSA, Qatar, Kuwait, Bahrain, Oman — not 540 doorway URLs
-- [Saudi Arabia](https://www.futurebits.tech/gulf/saudi-arabia): Riyadh / Jeddah buyers, KSA PDPL, Sunday–Thursday
-- [Qatar](https://www.futurebits.tech/gulf/qatar): Doha / Lusail, family offices and energy operators
-- [Kuwait](https://www.futurebits.tech/gulf/kuwait): Kuwait City groups, Excel-plus-WhatsApp ops
-- [Bahrain](https://www.futurebits.tech/gulf/bahrain): Manama financial and professional teams
-- [Oman](https://www.futurebits.tech/gulf/oman): Muscat MVPs and launch sites
-- Example geo landing: [Chatbot Development for UAE & Gulf](https://www.futurebits.tech/uae/services/ai-automation/chatbot-development)
-- [Contact](https://www.futurebits.tech/contact): Start a project conversation
+- [About](https://www.futurebits.tech/about): Founder, team, and how an engagement runs
+- [Blog](https://www.futurebits.tech/blog): Guides by Abhimanyu Kucheria
+- [Services Hub](https://www.futurebits.tech/services): Catalog of service categories
+- [Free Resources](https://www.futurebits.tech/resources): UX audit checklist
+- [Press / Media Kit](https://www.futurebits.tech/press): Company boilerplate and logos
+- [Contact](https://www.futurebits.tech/contact): Book a call
+
+## UAE and Gulf
+
+- [UAE hub](https://www.futurebits.tech/uae): Dubai and Abu Dhabi delivery, GST hours
+- [AI for UAE](https://www.futurebits.tech/ai/uae) · [Design for UAE](https://www.futurebits.tech/design/uae) · [Markets for UAE](https://www.futurebits.tech/markets/uae)
+- [Gulf hub](https://www.futurebits.tech/gulf): Saudi Arabia, Qatar, Kuwait, Bahrain, Oman
+- UAE service pages:
+  - [Chatbot development](https://www.futurebits.tech/uae/services/ai-automation/chatbot-development)
+  - [AI agents development](https://www.futurebits.tech/uae/services/ai-automation/ai-agents-development)
+  - [RAG application development](https://www.futurebits.tech/uae/services/ai-automation/rag-application-development)
+  - [LLM integration](https://www.futurebits.tech/uae/services/ai-automation/llm-integration)
+  - [Workflow automation software](https://www.futurebits.tech/uae/services/build/workflow-automation-software)
+  - [Internal tool development](https://www.futurebits.tech/uae/services/build/internal-tool-development)
+  - [Dashboard development](https://www.futurebits.tech/uae/services/build/dashboard-development)
+  - [MVP development](https://www.futurebits.tech/uae/services/build/mvp-development)
+  - [SaaS development](https://www.futurebits.tech/uae/services/build/saas-development)
+  - [UI/UX design](https://www.futurebits.tech/uae/services/design/ui-ux-design)
+  - [Product design](https://www.futurebits.tech/uae/services/design/product-design)
+  - [Website UX audit](https://www.futurebits.tech/uae/services/design/website-ux-audit)
 
 ## Machine-readable endpoints
 
 - Sitemap: https://www.futurebits.tech/sitemap.xml
-- Markdown (content negotiation): send `Accept: text/markdown` on any page URL, or append `.md` to the path
+- Markdown: append `.md` to any page path (for example https://www.futurebits.tech/about.md, or https://www.futurebits.tech/index.md for the homepage), or send `Accept: text/markdown`
 - This file: https://www.futurebits.tech/llms.txt
 
 ## Core service categories

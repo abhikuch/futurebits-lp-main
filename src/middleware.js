@@ -1,9 +1,6 @@
 import { NextResponse } from "next/server";
 
-import {
-  appendVaryAccept,
-  preferredType,
-} from "@/lib/accept-negotiation";
+import { appendVaryAccept } from "@/lib/accept-negotiation";
 
 const STATIC_FILE = /\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|json|js|css|woff2?)$/i;
 
@@ -35,38 +32,10 @@ export function middleware(request) {
     return passThrough;
   }
 
-  if (pathname.endsWith(".md")) {
-    const url = request.nextUrl.clone();
-    url.pathname = `/api/markdown${pathname.slice(0, -3) || "/"}`;
-    const rewritten = NextResponse.rewrite(url);
-    appendVaryAccept(rewritten.headers);
-    return rewritten;
-  }
-
-  const acceptHeader = request.headers.get("accept");
-  const chosen = preferredType(acceptHeader);
-
-  if (chosen === "text/markdown") {
-    const url = request.nextUrl.clone();
-    url.pathname = `/api/markdown${pathname}`;
-    const rewritten = NextResponse.rewrite(url);
-    appendVaryAccept(rewritten.headers);
-    return rewritten;
-  }
-
-  if (chosen === null && acceptHeader) {
-    return new Response(
-      "Not Acceptable\n\nAvailable: text/html, text/markdown\n",
-      {
-        status: 406,
-        headers: {
-          "Content-Type": "text/plain; charset=utf-8",
-          Vary: "Accept, Accept-Encoding",
-        },
-      }
-    );
-  }
-
+  // Markdown for agents (`.md` URLs and `Accept: text/markdown`) is routed by
+  // the rewrites in next.config.mjs, not here. A middleware rewrite behind
+  // nginx (X-Forwarded-Proto: https, next start -H 127.0.0.1) is treated as
+  // an external proxy and fails with a 500. Unknown Accept values get HTML.
   const response = NextResponse.next();
   appendVaryAccept(response.headers);
   return response;

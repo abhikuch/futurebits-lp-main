@@ -154,3 +154,34 @@ export const HOME_CLOSE = {
   lede: "Use a 30-minute call to show us the pilot, workflow, or product journey and the problem around it. You leave with the offer that fits, its timeline, and a fixed fee.",
   phoneNote: "Bring the current flow or workflow and any constraints that matter.",
 };
+
+export const HOME_FAQ = {
+  kicker: "Questions buyers ask",
+  title: "Before you book a call.",
+  items: [
+    {
+      q: "How much does it cost?",
+      a: "Each offer has a fixed fee, agreed in writing before work starts. The fee depends on the workflow, the systems it touches, and the data involved, so we quote after a 30-minute call rather than publish a rate card. The fee does not change unless you change the scope.",
+    },
+    {
+      q: "How long does it take?",
+      a: "The Pilot to Production Review and the UX Audit take 5 working days. An AI Workflow Sprint takes 2 to 3 weeks to put one workflow into daily use. Larger builds are split into releases, each with its own scope and acceptance checks.",
+    },
+    {
+      q: "Why do AI pilots stall before production?",
+      a: "Usually not because of the model. Pilots stall when nobody owns the workflow, the inputs in production are messier than the demo data, there is no way to check whether answers are right, or IT and compliance were not involved early. The Pilot to Production Review names which of these is blocking you and what it takes to fix it.",
+    },
+    {
+      q: "How do you handle data under the UAE PDPL?",
+      a: "We agree where data is stored and processed before the build starts, keep it in your cloud account or region where the law or your policy requires it, and give PDPL questions a written answer your compliance team can review. Saudi PDPL and other GCC rules are handled separately, because they are not the same law.",
+    },
+    {
+      q: "Which AI models do you use?",
+      a: "The one your IT team has already approved, including Azure OpenAI if that is your requirement. We choose the model per workflow, and every system has evals, logging, cost controls, and a written fallback if a provider fails.",
+    },
+    {
+      q: "What happens after launch?",
+      a: "You get a runbook your team can use without us. Because AI systems drift as models, prompts, and inputs change, we can also stay on monthly to monitor, re-test, and improve the system.",
+    },
+  ],
+};

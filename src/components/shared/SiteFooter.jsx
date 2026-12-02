@@ -58,8 +58,8 @@ export default function SiteFooter({
               />
             </Link>
             <p className="mt-4 max-w-[450px] text-sm leading-6 text-white/70">
-              {COMPANY.tagline} We design, build, and ship production systems for
-              teams that want speed without sacrificing quality.
+              {COMPANY.tagline} Fixed-scope offers, a fixed fee agreed up front,
+              and a team that runs what it ships.
             </p>
             <p className="mt-4 text-sm text-white/60">
               {COMPANY.email}

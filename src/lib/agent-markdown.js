@@ -3,6 +3,7 @@ import { getAboutMarkdown } from "@/content/about";
 import {
   HOME_BELIEFS,
   HOME_CLOSE,
+  HOME_FAQ,
   HOME_FIT,
   HOME_HERO,
   HOME_OFFERS,
@@ -159,6 +160,8 @@ function routeMarkdown(path) {
       `### ${HOME_FIT.notFit.title}`,
       ...HOME_FIT.notFit.items.map((item) => `- ${item}`),
       "",
+      `## ${HOME_FAQ.kicker}`,
+      ...HOME_FAQ.items.flatMap((item) => [`### ${item.q}`, item.a, ""]),
       `## ${HOME_CLOSE.title}`,
       HOME_CLOSE.lede,
       "",

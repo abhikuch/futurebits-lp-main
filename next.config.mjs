@@ -1,3 +1,4 @@
+import { MARKDOWN_ACCEPT } from "./src/lib/accept-negotiation.js";
 import { buildContentSecurityPolicy } from "./src/lib/csp.js";
 
 const isDev = process.env.NODE_ENV !== "production";
@@ -35,6 +36,20 @@ const nextConfig = {
     return [
       { source: "/market", destination: "/markets", permanent: true },
     ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: "/index.md", destination: "/api/markdown" },
+        { source: "/:path([^.]*)\\.md", destination: "/api/markdown/:path" },
+        {
+          // Accept: text/markdown, unless text/html is listed first or markdown has q=0.
+          source: "/:path((?!_next/|api/)[^.]*)",
+          has: [{ type: "header", key: "accept", value: MARKDOWN_ACCEPT }],
+          destination: "/api/markdown/:path",
+        },
+      ],
+    };
   },
   async headers() {
     return [

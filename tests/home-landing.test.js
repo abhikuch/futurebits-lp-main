@@ -3,8 +3,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import { BANNED_PHRASES } from "../src/content/content-voice.js";
-import { getHomeQuotes, HOME_BELIEFS, HOME_CAL, HOME_CLOSE, HOME_FIT, HOME_HERO, HOME_OFFERS, HOME_PROOF, HOME_TRACKS, HOME_TRACKS_INTRO, HOME_WORK } from "../src/content/home.js";
-import { buildRouteMetadata, ROUTES } from "../src/config/site.js";
+import { getHomeQuotes, HOME_BELIEFS, HOME_CAL, HOME_CLOSE, HOME_FAQ, HOME_FIT, HOME_HERO, HOME_OFFERS, HOME_PROOF, HOME_TRACKS, HOME_TRACKS_INTRO, HOME_WORK } from "../src/content/home.js";
+import { buildRouteMetadata, COMPANY, ROUTES } from "../src/config/site.js";
 import { getMarkdownForPath } from "../src/lib/agent-markdown.js";
 
 function source(path) {
@@ -157,5 +157,38 @@ describe("home editorial landing", () => {
     assert.match(llms, /interfaces, software, and workflow automation/i);
     assert.match(llms, /written scope to code running in production/i);
     assert.doesNotMatch(llms, /repeat work worth automating|delivery evidence|specialized systems practice/i);
+  });
+
+  it("answers buyer questions in a homepage FAQ without publishing prices", () => {
+    assert.ok(HOME_FAQ.items.length >= 6);
+    const copy = HOME_FAQ.items.map((item) => `${item.q} ${item.a}`).join(" ");
+    assert.match(copy, /fixed fee/i);
+    assert.match(copy, /PDPL/);
+    assert.doesNotMatch(copy, /\$|AED|USD|per hour/);
+    for (const phrase of BANNED_PHRASES) {
+      phrase.lastIndex = 0;
+      assert.ok(!phrase.test(copy), String(phrase));
+    }
+    assert.match(source("src/app/page.jsx"), /<HomeFaq \/>/);
+    assert.match(source("src/components/home/HomeFaq.jsx"), /faqJsonLd\(items, ROUTES\.home\.path\)/);
+    const md = getMarkdownForPath("/").body;
+    for (const item of HOME_FAQ.items) assert.ok(md.includes(item.q), item.q);
+  });
+
+  it("uses one company sentence and names the founder", () => {
+    assert.equal(COMPANY.tagline, "Futurebits gets AI pilots and manual workflows into production for UAE and Gulf teams.");
+    assert.equal(COMPANY.founderName, "Abhimanyu Kucheria");
+    assert.match(source("src/components/seo/JsonLd.jsx"), /founder: founderPersonJsonLd\(\)/);
+    assert.match(getMarkdownForPath("/about").body, /Abhimanyu Kucheria/);
+    const llms = source("public/llms.txt");
+    assert.ok(llms.includes(COMPANY.tagline));
+    assert.match(llms, /Abhimanyu Kucheria/);
+  });
+
+  it("lists only indexed UAE service pages in llms.txt", () => {
+    const llms = source("public/llms.txt");
+    const uae = llms.match(/\/uae\/services\/[a-z-]+\/[a-z-]+/g) ?? [];
+    assert.equal(new Set(uae).size, 12);
+    assert.doesNotMatch(llms, /90 (catalog|geo|dedicated)/i);
   });
 });

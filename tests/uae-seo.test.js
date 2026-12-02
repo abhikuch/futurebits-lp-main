@@ -130,7 +130,7 @@ describe("UAE SEO footprint", () => {
   });
 
   it("includes geo URLs in the sitemap with a frozen lastmod", () => {
-    assert.equal(SITEMAP_FROZEN_LASTMOD, "2026-09-05");
+    assert.equal(SITEMAP_FROZEN_LASTMOD, "2026-12-02");
     const entries = sitemap();
     const urls = entries.map((entry) => entry.url);
 
@@ -153,7 +153,7 @@ describe("UAE SEO footprint", () => {
     );
     assert.ok(geoEntries.length >= 10 && geoEntries.length <= 15);
     for (const entry of geoEntries) {
-      assert.equal(entry.lastModified.toISOString().startsWith("2026-09-05"), true);
+      assert.equal(entry.lastModified.toISOString().startsWith(SITEMAP_FROZEN_LASTMOD), true);
     }
   });
 
