@@ -15,14 +15,15 @@ import Container from "@/components/ui/container";
 import Heading from "@/components/ui/heading";
 import Section from "@/components/ui/section";
 import logo from "@/assets/logo.svg";
-import { SITE_URL } from "@/config/site";
-import { BLOG_POSTS, getBlogPost } from "@/content/blog";
+import { buildOgImageUrl, SITE_URL } from "@/config/site";
+import { BLOG_AUTHOR, BLOG_POSTS, getBlogOgTrack, getBlogPost } from "@/content/blog";
 import { getServiceBySlugs } from "@/content/services";
 import {
   getThemeKeyForTopic,
   getTopicAccentTextClass,
   getTopicCtaPanelClass,
 } from "@/lib/page-theme";
+import { fitDescription, fitTitle } from "@/lib/meta-text";
 
 export function generateStaticParams() {
   return BLOG_POSTS.map((post) => ({ slug: post.slug }));
@@ -32,20 +33,29 @@ export function generateMetadata({ params }) {
   const post = getBlogPost(params.slug);
   if (!post) return {};
 
-  const title = `${post.title} | Futurebits`;
+  const title = fitTitle(`${post.title} | Futurebits`);
   const url = `${SITE_URL}/blog/${post.slug}`;
+  const ogImage = buildOgImageUrl({ track: getBlogOgTrack(post), title: post.title });
 
   return {
     title,
-    description: post.description,
+    description: fitDescription(post.description),
     alternates: { canonical: url },
     openGraph: {
       type: "article",
       url,
       title,
-      description: post.description,
+      description: fitDescription(post.description),
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt ?? post.publishedAt,
+      authors: [BLOG_AUTHOR.name],
+      images: [{ url: ogImage, width: 1200, height: 630, alt: post.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: fitDescription(post.description),
+      images: [ogImage],
     },
   };
 }
@@ -85,7 +95,7 @@ export default function BlogPostPage({ params }) {
           webPageJsonLd({
             path,
             name: post.title,
-            description: post.description,
+            description: fitDescription(post.description),
             breadcrumbItems,
             mainEntityId: `${SITE_URL}${path}#article`,
           }),
@@ -116,6 +126,12 @@ export default function BlogPostPage({ params }) {
           </Heading>
           <p className="mt-6 text-lg leading-relaxed text-white/75 fb-page-hero-copy-enter">
             {post.description}
+          </p>
+          <p className="mt-4 text-sm text-white/70 fb-page-hero-copy-enter">
+            By{" "}
+            <Link href={BLOG_AUTHOR.href} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">
+              {BLOG_AUTHOR.name}
+            </Link>
           </p>
 
           <div className="mt-12 space-y-10">

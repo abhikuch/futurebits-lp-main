@@ -76,7 +76,7 @@ describe("SEO footprint", () => {
     for (const post of BLOG_POSTS) {
       assert.ok(post.updatedAt, post.slug);
       assert.ok(post.sections.length >= 7, post.slug);
-      assert.ok(post.readMinutes >= 11, post.slug);
+      assert.ok(post.readMinutes >= 1 && post.readMinutes <= 5, `${post.slug} read time ${post.readMinutes} should match its length`);
 
       const headings = post.sections.map((section) => section.heading);
       assert.equal(new Set(headings).size, headings.length, post.slug);

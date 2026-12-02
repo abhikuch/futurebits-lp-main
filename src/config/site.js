@@ -122,7 +122,7 @@ export const ROUTES = {
     cta: CAL.home,
     title: "Futurebits | Get your AI pilot into production",
     description:
-      "Futurebits ships AI workflows into daily operations for teams in the UAE and the Gulf, with fixed-scope offers: an AI Workflow Sprint, a Pilot to Production Review, and a UX Audit. Design, software, and trading systems from the same team.",
+      "Futurebits gets AI pilots and manual workflows into daily operations for UAE and Gulf teams, with fixed-scope offers, a fixed fee, and a team that runs it.",
     keywords: [
       "Futurebits",
       "AI automation agency",
@@ -143,7 +143,7 @@ export const ROUTES = {
   ai: {
     path: "/ai",
     cta: CAL.ai,
-    title: "Production AI for ops, support, and product teams | Futurebits",
+    title: "Production AI for ops and support teams | Futurebits",
     description:
       "Futurebits builds retrieval, agent, and automation systems around real inputs, human review, and observable behavior in production.",
     keywords: [
@@ -168,9 +168,9 @@ export const ROUTES = {
   markets: {
     path: "/markets",
     cta: CAL.markets,
-    title: "Trading and risk infrastructure built to last | Futurebits Markets",
+    title: "Trading and risk infrastructure | Futurebits Markets",
     description:
-      "Futurebits builds execution, analytics, and risk systems for funds, prop firms, and serious traders. Event-driven backtests, paper-and-shadow, runbooks, kill-switches.",
+      "Execution, analytics, and risk systems for funds, prop firms, and serious traders: event-driven backtests, paper-and-shadow runs, runbooks, and kill switches.",
     keywords: [
       "Trading Automation",
       "Wealth Building",
@@ -190,9 +190,9 @@ export const ROUTES = {
   design: {
     path: "/design",
     cta: CAL.design,
-    title: "Product design plus frontend that ships in your repo | Futurebits Design",
+    title: "Product design and frontend in your repo | Futurebits",
     description:
-      "Futurebits pairs product design with frontend engineering in one small team. Sprints and pods that move activation, conversion, and retention, with code in your repo.",
+      "Product design and frontend engineering in one small team. Sprints that move activation, conversion, and retention, with the code in your repo.",
     keywords: [
       "UI UX design",
       "UX audit",
@@ -236,9 +236,9 @@ export const ROUTES = {
   about: {
     path: "/about",
     cta: CAL.ai,
-    title: "About Futurebits | A small studio for AI, markets, and design",
+    title: "About Futurebits | Studio for AI, markets, and design",
     description:
-      "Futurebits is a roughly dozen-person studio founded in 2023. One team across production AI, trading infrastructure, and product design. No staff-aug bench. No slide decks.",
+      "Futurebits is a dozen-person studio founded in 2023: one team across production AI, trading infrastructure, and product design. No bench, no slide decks.",
     keywords: [
       "About Futurebits",
       "Futurebits studio",
@@ -322,9 +322,9 @@ export const ROUTES = {
   uae: {
     path: "/uae",
     cta: CAL.ai,
-    title: "Software, AI, and trading systems for UAE teams | Futurebits",
+    title: "Software, AI, and trading systems for UAE teams",
     description:
-      "Futurebits takes AI, design, and trading-systems work from Dubai, Abu Dhabi, and the UAE on a +971 line. GST hours, written scope, ship in your repo. Book a call.",
+      "AI, design, and trading-systems work for Dubai, Abu Dhabi, and UAE teams on a +971 line. GST hours, written scope, code shipped in your repo.",
     keywords: [
       "software development Dubai",
       "AI agency UAE",
@@ -406,9 +406,9 @@ export const ROUTES = {
   gulf: {
     path: "/gulf",
     cta: CAL.ai,
-    title: "Software, AI, and trading systems for Gulf & GCC teams | Futurebits",
+    title: "Software, AI, and trading systems for GCC teams | Futurebits",
     description:
-      "Futurebits serves UAE and GCC buyers on a +971 line. One geo landing per service, plus country hubs for Saudi Arabia, Qatar, Kuwait, Bahrain, and Oman. Book a call.",
+      "Futurebits serves UAE and GCC buyers on a +971 line, with hubs for Saudi Arabia, Qatar, Kuwait, Bahrain, and Oman. Written scope, GST hours.",
     keywords: [
       "software development GCC",
       "AI agency Gulf",
@@ -442,7 +442,7 @@ export const ROUTES = {
   gulfQatar: {
     path: "/gulf/qatar",
     cta: CAL.ai,
-    title: "Portals and trading infra for Doha and Lusail teams | Futurebits",
+    title: "Portals and trading infra for Doha teams | Futurebits",
     description:
       "Client portals, reporting, and trading infrastructure for Qatar family offices and operators. GST hours, +971 line, no invented Doha office. Book a call.",
     keywords: [

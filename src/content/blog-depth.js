@@ -8,7 +8,6 @@ export const BLOG_DEPTH_UPDATED_AT = "2026-09-04";
 
 export const BLOG_DEPTH = {
   "website-ux-audit-cost-guide": {
-    readMinutes: 13,
     sections: [
       {
         heading: "A sample two-week audit schedule",
@@ -25,7 +24,6 @@ export const BLOG_DEPTH = {
     ],
   },
   "rag-vs-fine-tuning-knowledge-base": {
-    readMinutes: 14,
     sections: [
       {
         heading: "A concrete decision table for v1",
@@ -42,7 +40,6 @@ export const BLOG_DEPTH = {
     ],
   },
   "ai-chatbot-customer-support-guide": {
-    readMinutes: 13,
     sections: [
       {
         heading: "Pick channels after you pick intents",
@@ -59,7 +56,6 @@ export const BLOG_DEPTH = {
     ],
   },
   "saas-landing-page-conversion-checklist": {
-    readMinutes: 12,
     sections: [
       {
         heading: "Write the first screen as a sales conversation",
@@ -76,7 +72,6 @@ export const BLOG_DEPTH = {
     ],
   },
   "ai-sales-agents-what-works": {
-    readMinutes: 13,
     sections: [
       {
         heading: "Where CRM writes go wrong",
@@ -93,7 +88,6 @@ export const BLOG_DEPTH = {
     ],
   },
   "excel-automation-dashboard-guide": {
-    readMinutes: 12,
     sections: [
       {
         heading: "Find the real source of truth before you pick a chart library",
@@ -110,7 +104,6 @@ export const BLOG_DEPTH = {
     ],
   },
   "design-systems-when-you-need-one": {
-    readMinutes: 11,
     sections: [
       {
         heading: "The first 15 components that actually get reused",
@@ -127,7 +120,6 @@ export const BLOG_DEPTH = {
     ],
   },
   "mvp-vs-full-product-framework": {
-    readMinutes: 13,
     sections: [
       {
         heading: "Write the cut list before you write the backlog",
@@ -144,7 +136,6 @@ export const BLOG_DEPTH = {
     ],
   },
   "ai-content-generation-marketing": {
-    readMinutes: 13,
     sections: [
       {
         heading: "A brand file the model can actually follow",
@@ -161,7 +152,6 @@ export const BLOG_DEPTH = {
     ],
   },
   "ux-research-early-stage-startups": {
-    readMinutes: 12,
     sections: [
       {
         heading: "Recruit without a research ops team",
@@ -178,7 +168,6 @@ export const BLOG_DEPTH = {
     ],
   },
   "saas-branding-logo-vs-identity": {
-    readMinutes: 11,
     sections: [
       {
         heading: "A logo brief that does not waste a week",
@@ -195,7 +184,6 @@ export const BLOG_DEPTH = {
     ],
   },
   "end-to-end-product-development-guide": {
-    readMinutes: 13,
     sections: [
       {
         heading: "One repo, one staging URL, one weekly demo",

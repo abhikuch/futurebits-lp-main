@@ -7,10 +7,19 @@ import {
 
 const STATIC_FILE = /\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|json|js|css|woff2?)$/i;
 
+const BARE_HOST = "futurebits.tech";
+const CANONICAL_ORIGIN = "https://www.futurebits.tech";
+
 export function middleware(request) {
   // Do not pass inbound request headers into NextResponse.next()/rewrite().
   // CVE-2025-57822: reflecting those headers can enable SSRF when self-hosted.
-  const { pathname } = request.nextUrl;
+  const { pathname, search } = request.nextUrl;
+
+  // One canonical host: send the bare domain to www with a permanent redirect.
+  const host = (request.headers.get("host") || "").toLowerCase().split(":")[0];
+  if (host === BARE_HOST) {
+    return NextResponse.redirect(`${CANONICAL_ORIGIN}${pathname}${search}`, 301);
+  }
 
   if (
     pathname.startsWith("/_next") ||
