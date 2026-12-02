@@ -8,7 +8,7 @@ Production target: Hostinger KVM 4 `srv1671795` (`72.61.226.237`), not Shared/Pr
 - Process: PM2 `futurebits-lp` → `npm start -- -H 127.0.0.1 -p 3020`
 - Nginx: `/etc/nginx/sites-available/futurebits.tech.conf` (apex + www → `:3020`; long-cache `/_next/static/` and `/images/`)
 - Source of truth for deploys: `origin/main`
-- After nginx conf changes: copy `deploy/hostinger/futurebits.tech.nginx.conf` to the sites-available file, `nginx -t`, then `systemctl reload nginx`
+- After nginx conf changes: copy `deploy/hostinger/futurebits.tech.nginx.conf` to `/etc/nginx/sites-available/futurebits.tech.conf`, `nginx -t`, then `systemctl reload nginx`. That file must keep the `:443` SSL server block (certs under `/etc/letsencrypt/live/futurebits.tech/`).
 
 ## Deploy
 
