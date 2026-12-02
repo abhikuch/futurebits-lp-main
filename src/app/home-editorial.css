@@ -1001,6 +1001,23 @@
   text-underline-offset: 0.2em;
 }
 
+.fb-home-section-head div > p.fb-tracks-build {
+  margin-top: 0.75rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+}
+
+.fb-tracks-build a {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.35rem;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 /* Testimonials bento */
 .fb-quote-bento {
   display: grid;

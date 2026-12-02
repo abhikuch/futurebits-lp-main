@@ -13,7 +13,7 @@ export default function HomeTracks() {
           <div>
             <h2>{HOME_TRACKS_INTRO.title}</h2>
             <p>{HOME_TRACKS_INTRO.lede}</p>
-            <p className="fb-offer-aside">
+            <p className="fb-tracks-build">
               {HOME_TRACKS_INTRO.buildLink.text}{" "}
               <Link href={HOME_TRACKS_INTRO.buildLink.href}>{HOME_TRACKS_INTRO.buildLink.label}<span aria-hidden="true">→</span></Link>
             </p>
