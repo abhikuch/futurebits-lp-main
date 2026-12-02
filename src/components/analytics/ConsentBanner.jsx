@@ -54,7 +54,7 @@ export default function ConsentBanner() {
       <div className="mt-4 flex flex-wrap gap-3">
         <button
           type="button"
-          className="inline-flex h-10 items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-[#060618] transition hover:bg-white/90"
+          className="inline-flex h-11 items-center justify-center rounded-full bg-white px-5 text-sm font-semibold text-[#060618] transition hover:bg-white/90"
           onClick={() => {
             writeStoredConsent("granted");
             setVisible(false);
@@ -64,7 +64,7 @@ export default function ConsentBanner() {
         </button>
         <button
           type="button"
-          className="inline-flex h-10 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-medium text-white transition hover:bg-white/10"
+          className="inline-flex h-11 items-center justify-center rounded-full border border-white/25 px-5 text-sm font-medium text-white transition hover:bg-white/10"
           onClick={() => {
             writeStoredConsent("denied");
             setVisible(false);

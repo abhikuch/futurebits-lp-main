@@ -3,10 +3,13 @@ import { getAboutMarkdown } from "@/content/about";
 import {
   HOME_BELIEFS,
   HOME_CLOSE,
-  HOME_DIAGNOSTIC,
   HOME_FIT,
   HOME_HERO,
+  HOME_OFFERS,
+  HOME_PROOF,
   HOME_TRACKS,
+  HOME_TRACKS_INTRO,
+  getHomeQuotes,
 } from "@/content/home";
 import { FREE_RESOURCES } from "@/content/link-building";
 import { SERVICE_CATEGORIES, SERVICES } from "@/content/services";
@@ -81,18 +84,38 @@ function routeMarkdown(path) {
       "",
       HOME_HERO.lede,
       "",
-      ...HOME_HERO.index.map(
-        (item) => `- [${item.label}](${SITE_URL}${item.href}): ${item.line}`
-      ),
+      ...HOME_HERO.proof.map((item) => `- ${item.value} ${item.label}`),
       "",
-      `## ${HOME_DIAGNOSTIC.title}`,
-      HOME_DIAGNOSTIC.lede,
+      `## ${HOME_OFFERS.title}`,
+      HOME_OFFERS.lede,
+      ""
+    );
+
+    for (const offer of HOME_OFFERS.items) {
+      lines.push(
+        `### ${offer.name} (${offer.duration})`,
+        offer.summary,
+        "",
+        `**Typical work:** ${offer.examples}`,
+        "",
+        "**What you receive:**",
+        ...offer.receives.map((item) => `- ${item}`),
+        "",
+        `**Price:** ${HOME_OFFERS.priceNote}.`,
+        ""
+      );
+    }
+
+    lines.push(
+      `${HOME_OFFERS.marketsNote.text} [${HOME_OFFERS.marketsNote.label}](${SITE_URL}${HOME_OFFERS.marketsNote.href})`,
       "",
-      ...HOME_DIAGNOSTIC.routes.map(
-        (route) => `- [${route.answer}](${SITE_URL}${route.href}): ${route.label}`
-      ),
+      `## ${HOME_PROOF.title}`,
+      ...getHomeQuotes().map((item) => `> ${item.content}\n> — ${item.author}, ${item.position}\n`),
       "",
-      "## Areas of work"
+      "## Areas of work",
+      HOME_TRACKS_INTRO.lede,
+      "",
+      `${HOME_TRACKS_INTRO.buildLink.text} [${HOME_TRACKS_INTRO.buildLink.label}](${SITE_URL}${HOME_TRACKS_INTRO.buildLink.href})`
     );
 
     for (const track of HOME_TRACKS) {

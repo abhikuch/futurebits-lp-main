@@ -120,9 +120,9 @@ export const ROUTES = {
   home: {
     path: "/",
     cta: CAL.home,
-    title: "Futurebits | Digital design, software, and automation",
+    title: "Futurebits | Get your AI pilot into production",
     description:
-      "Futurebits designs interfaces, builds software, and automates workflows. One team takes web services, internal tools, and AI systems from scope to production.",
+      "Futurebits ships AI workflows into daily operations for teams in the UAE and the Gulf, with fixed-scope offers: an AI Workflow Sprint, a Pilot to Production Review, and a UX Audit. Design, software, and trading systems from the same team.",
     keywords: [
       "Futurebits",
       "AI automation agency",

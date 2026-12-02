@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 
 import { BANNED_PHRASES } from "../src/content/content-voice.js";
-import { HOME_BELIEFS, HOME_CAL, HOME_CLOSE, HOME_DIAGNOSTIC, HOME_FIT, HOME_HERO, HOME_TRACKS } from "../src/content/home.js";
+import { getHomeQuotes, HOME_BELIEFS, HOME_CAL, HOME_CLOSE, HOME_FIT, HOME_HERO, HOME_OFFERS, HOME_PROOF, HOME_TRACKS, HOME_TRACKS_INTRO } from "../src/content/home.js";
 import { buildRouteMetadata, ROUTES } from "../src/config/site.js";
 import { getMarkdownForPath } from "../src/lib/agent-markdown.js";
 
@@ -19,18 +19,35 @@ function collectCopy(value, bag = []) {
 }
 
 describe("home editorial landing", () => {
-  it("starts with the makers-of-bits capability story", () => {
-    assert.equal(HOME_HERO.kicker, "Makers of the bits");
-    assert.deepEqual(HOME_HERO.title, ["We make the bits", "your business", "runs on."]);
+  it("leads with getting AI into production", () => {
+    assert.match(HOME_HERO.kicker, /AI in production/);
+    assert.deepEqual(HOME_HERO.title, ["Get your AI", "out of the pilot", "and into production."]);
     assert.equal(HOME_HERO.primaryCta, "Book a call");
-    assert.equal(HOME_HERO.secondaryCta, "See what we make");
-    assert.deepEqual(HOME_HERO.index.map((item) => item.label), ["Design", "Software", "Automation"]);
-    assert.deepEqual(HOME_DIAGNOSTIC.routes.map((route) => route.href), ["/design", "/services/build", "/ai"]);
+    assert.equal(HOME_HERO.secondaryCta, "See fixed-scope offers");
+    assert.deepEqual(HOME_HERO.proof.map((item) => item.value), ["20+", "30+", "12+", "2023"]);
   });
 
-  it("routes buyers through the three vertical-first areas", () => {
-    assert.deepEqual(HOME_TRACKS.map((track) => track.href), ["/design", "/ai", "/markets"]);
-    assert.equal(HOME_DIAGNOSTIC.routes.length, 3);
+  it("sells fixed-scope offers with a timeline and deliverables", () => {
+    assert.deepEqual(HOME_OFFERS.items.map((offer) => offer.name), ["AI Workflow Sprint", "Pilot to Production Review", "UX Audit"]);
+    for (const offer of HOME_OFFERS.items) {
+      assert.ok(offer.duration, `${offer.name} needs a timeline`);
+      assert.ok(offer.receives.length >= 3, `${offer.name} needs deliverables`);
+      const url = new URL(offer.cta);
+      assert.equal(url.searchParams.get("utm_campaign"), "home-offer");
+      assert.equal(url.searchParams.get("utm_content"), offer.id);
+    }
+    assert.equal(HOME_OFFERS.marketsNote.href, "/markets");
+  });
+
+  it("shows client proof on the homepage", () => {
+    const quotes = getHomeQuotes();
+    assert.equal(quotes.length, HOME_PROOF.authors.length);
+    assert.ok(quotes.length >= 3);
+    quotes.forEach((quote) => assert.ok(quote.content.length > 60));
+  });
+
+  it("routes buyers through the three vertical-first areas, AI first", () => {
+    assert.deepEqual(HOME_TRACKS.map((track) => track.href), ["/ai", "/design", "/markets"]);
   });
 
   it("keeps calls focused at the opening and close", () => {
@@ -41,7 +58,7 @@ describe("home editorial landing", () => {
   });
 
   it("follows the site voice", () => {
-    const text = collectCopy({ HOME_HERO, HOME_DIAGNOSTIC, HOME_TRACKS, HOME_BELIEFS, HOME_FIT, HOME_CLOSE }).join("\n");
+    const text = collectCopy({ HOME_HERO, HOME_OFFERS, HOME_PROOF, HOME_TRACKS_INTRO, HOME_TRACKS, HOME_BELIEFS, HOME_FIT, HOME_CLOSE }).join("\n");
     for (const pattern of BANNED_PHRASES) {
       pattern.lastIndex = 0;
       assert.equal(pattern.test(text), false, `banned voice matched ${pattern}`);
@@ -59,7 +76,7 @@ describe("home editorial landing", () => {
   });
 
   it("is server-rendered and contains no home WebGL path", () => {
-    const files = ["src/app/page.jsx", "src/components/home/HomeHero.jsx", "src/components/home/HomeDiagnostic.jsx", "src/components/home/HomeTracks.jsx", "src/components/home/HomeTrackChapter.jsx", "src/components/home/HomeBeliefs.jsx", "src/components/home/HomeClose.jsx"];
+    const files = ["src/app/page.jsx", "src/components/home/HomeHero.jsx", "src/components/home/HomeOffers.jsx", "src/components/home/HomeProof.jsx", "src/components/home/HomeTracks.jsx", "src/components/home/HomeTrackChapter.jsx", "src/components/home/HomeBeliefs.jsx", "src/components/home/HomeClose.jsx"];
     for (const file of files) {
       const text = source(file);
       assert.doesNotMatch(text, /"use client"|WebGL|<canvas|from\s+["']three/i);
@@ -85,8 +102,8 @@ describe("home editorial landing", () => {
   it("keeps SSR content, metadata, and markdown aligned", () => {
     const result = getMarkdownForPath("/");
     const metadata = buildRouteMetadata("home");
-    assert.match(result.body, /Makers of the bits/);
-    assert.match(result.body, /We make the bits your business runs on/);
+    assert.match(result.body, /AI in production/);
+    assert.match(result.body, /Get your AI out of the pilot and into production/);
     assert.ok(result.body.includes(ROUTES.home.description));
     assert.equal(metadata.description, ROUTES.home.description);
     assert.equal(metadata.openGraph.description, ROUTES.home.description);
@@ -94,9 +111,11 @@ describe("home editorial landing", () => {
 
     const syncedSections = [
       HOME_HERO.lede,
-      HOME_DIAGNOSTIC.title,
-      HOME_DIAGNOSTIC.lede,
-      ...HOME_DIAGNOSTIC.routes.map((route) => route.label),
+      HOME_OFFERS.title,
+      HOME_OFFERS.lede,
+      ...HOME_OFFERS.items.flatMap((offer) => [offer.name, offer.summary, offer.examples, ...offer.receives]),
+      HOME_PROOF.title,
+      ...getHomeQuotes().map((quote) => quote.author),
       ...HOME_TRACKS.flatMap((track) => [
         track.title,
         track.lede,
@@ -127,7 +146,8 @@ describe("home editorial landing", () => {
 
   it("keeps the llms home description concrete", () => {
     const llms = source("public/llms.txt");
-    assert.match(llms, /Makers of the bits/);
+    assert.match(llms, /AI pilots and manual workflows into production/);
+    assert.match(llms, /AI Workflow Sprint/);
     assert.match(llms, /interfaces, software, and workflow automation/i);
     assert.match(llms, /written scope to code running in production/i);
     assert.doesNotMatch(llms, /repeat work worth automating|delivery evidence|specialized systems practice/i);
