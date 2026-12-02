@@ -104,17 +104,20 @@ jobs:
       - name: Smoke check
         run: |
           set -euo pipefail
+          # www is canonical; the bare domain 301s to it (see src/middleware.js).
           for i in 1 2 3 4 5; do
             code=$(curl -sS -o /tmp/fb_smoke.html -w "%{http_code}" \
               -H "Cache-Control: no-cache" \
-              "https://futurebits.tech/?smoke=${{ github.sha }}-$i")
+              "https://www.futurebits.tech/?smoke=${{ github.sha }}-$i")
             echo "try $i → HTTP $code"
-            if [ "$code" = "200" ]; then
+            if [ "$code" = "200" ] && grep -qi "<title>[^<]*Futurebits" /tmp/fb_smoke.html; then
+              bare=$(curl -sS -o /dev/null -w "%{http_code}" "https://futurebits.tech/")
+              echo "bare domain → HTTP $bare"
               exit 0
             fi
             sleep 5
           done
-          echo "::error::Public smoke failed after deploy (expected HTTP 200 from https://futurebits.tech/)"
+          echo "::error::Public smoke failed after deploy (expected HTTP 200 with a Futurebits title from https://www.futurebits.tech/)"
           head -c 400 /tmp/fb_smoke.html || true
           exit 1
 
