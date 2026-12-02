@@ -10,6 +10,7 @@ import {
   getUaePage,
   getUaePageKeyForPath,
   getUaeServicePath,
+  isUaeServiceIndexed,
   parseUaeServicePath,
   UAE_PAGE_KEYS,
   UAE_PATHS,
@@ -140,8 +141,9 @@ describe("UAE SEO footprint", () => {
       assert.ok(urls.includes(`${SITE_URL}${path}`), path);
     }
     for (const service of SERVICES) {
-      assert.ok(
+      assert.equal(
         urls.includes(`${SITE_URL}${getUaeServicePath(service)}`),
+        isUaeServiceIndexed(service),
         getUaeServicePath(service)
       );
     }
@@ -149,7 +151,7 @@ describe("UAE SEO footprint", () => {
     const geoEntries = entries.filter((entry) =>
       entry.url.includes("/uae/services/")
     );
-    assert.ok(geoEntries.length >= 80);
+    assert.ok(geoEntries.length >= 10 && geoEntries.length <= 15);
     for (const entry of geoEntries) {
       assert.equal(entry.lastModified.toISOString().startsWith("2026-09-05"), true);
     }

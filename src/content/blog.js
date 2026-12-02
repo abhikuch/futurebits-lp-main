@@ -2,18 +2,36 @@ import { SITE_URL } from "@/config/site";
 import { BLOG_DEPTH, BLOG_DEPTH_UPDATED_AT } from "@/content/blog-depth";
 import { lintBlogPost } from "@/content/content-voice";
 
+const WORDS_PER_MINUTE = 220;
+
+/** Byline shown on every post. Swap in a named person (with an /about anchor) when one owns the posts. */
+export const BLOG_AUTHOR = { name: "The Futurebits team", href: "/about" };
+
+const CATEGORY_OG_TRACK = { AI: "ai", Design: "design" };
+
+export function getBlogOgTrack(post) {
+  return CATEGORY_OG_TRACK[post.category] ?? "home";
+}
+
+/** Read time from the words actually on the page, never a hand-typed guess. */
+export function getReadMinutes(post) {
+  const text = [post.title, post.description, ...post.sections.flatMap((section) => [section.heading, section.body])].join(" ");
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+}
+
 function withEditorialDepth(post) {
   const depth = BLOG_DEPTH[post.slug];
   if (!depth) {
     throw new Error(`Missing editorial depth for blog slug: ${post.slug}`);
   }
 
-  return {
+  const merged = {
     ...post,
     updatedAt: BLOG_DEPTH_UPDATED_AT,
-    readMinutes: depth.readMinutes,
     sections: [...post.sections, ...depth.sections],
   };
+  return { ...merged, readMinutes: getReadMinutes(merged) };
 }
 
 const RAW_BLOG_POSTS = [
@@ -24,7 +42,6 @@ const RAW_BLOG_POSTS = [
       "A practical breakdown of UX audit pricing, scope, deliverables, and ROI for SaaS and growth teams.",
     publishedAt: "2026-05-15",
     category: "Design",
-    readMinutes: 8,
     serviceLinks: [
       { categorySlug: "design", serviceSlug: "website-ux-audit", label: "Website UX Audit" },
       { categorySlug: "design", serviceSlug: "ux-research", label: "UX Research" },
@@ -55,7 +72,6 @@ const RAW_BLOG_POSTS = [
       "Compare retrieval-augmented generation and fine-tuning for custom GPT and internal knowledge base projects.",
     publishedAt: "2026-05-18",
     category: "AI",
-    readMinutes: 10,
     serviceLinks: [
       { categorySlug: "ai-automation", serviceSlug: "custom-gpt-knowledge-base", label: "Custom GPT & Knowledge Base" },
       { categorySlug: "ai-automation", serviceSlug: "rag-application-development", label: "RAG Application Development" },
@@ -86,7 +102,6 @@ const RAW_BLOG_POSTS = [
       "A practical guide to scoping, building, and launching website chatbots that resolve support issues accurately.",
     publishedAt: "2026-05-22",
     category: "AI",
-    readMinutes: 9,
     serviceLinks: [
       { categorySlug: "ai-automation", serviceSlug: "chatbot-development", label: "Chatbot Development" },
       { categorySlug: "ai-automation", serviceSlug: "ai-customer-support-tools", label: "AI Customer Support Tools" },
@@ -117,7 +132,6 @@ const RAW_BLOG_POSTS = [
       "Common landing page mistakes that block SaaS signups and demo requests, and how to fix them.",
     publishedAt: "2026-05-28",
     category: "Design",
-    readMinutes: 7,
     serviceLinks: [
       { categorySlug: "design", serviceSlug: "landing-page-design", label: "Landing Page Design" },
       { categorySlug: "design", serviceSlug: "website-ux-audit", label: "Website UX Audit" },
@@ -148,7 +162,6 @@ const RAW_BLOG_POSTS = [
       "Where AI sales agents deliver real pipeline impact, and where they waste budget.",
     publishedAt: "2026-05-10",
     category: "AI",
-    readMinutes: 8,
     serviceLinks: [
       { categorySlug: "ai-automation", serviceSlug: "ai-agents-development", label: "AI Agents Development" },
       { categorySlug: "ai-automation", serviceSlug: "ai-workflow-automation", label: "AI Workflow Automation" },
@@ -179,7 +192,6 @@ const RAW_BLOG_POSTS = [
       "Signs your team has outgrown Excel, and how to migrate to automated reporting without disruption.",
     publishedAt: "2026-05-12",
     category: "Build",
-    readMinutes: 7,
     serviceLinks: [
       { categorySlug: "build", serviceSlug: "excel-automation-smart-reporting", label: "Excel Automation" },
       { categorySlug: "build", serviceSlug: "dashboard-development", label: "Dashboard Development" },
@@ -210,7 +222,6 @@ const RAW_BLOG_POSTS = [
       "How to know when a design system will speed up your team, and when it is premature.",
     publishedAt: "2026-05-14",
     category: "Design",
-    readMinutes: 6,
     serviceLinks: [
       { categorySlug: "design", serviceSlug: "design-systems", label: "Design Systems" },
       { categorySlug: "design", serviceSlug: "product-design", label: "Product Design" },
@@ -241,7 +252,6 @@ const RAW_BLOG_POSTS = [
       "How to scope your first release without overbuilding or under-shipping.",
     publishedAt: "2026-05-16",
     category: "Product",
-    readMinutes: 9,
     serviceLinks: [
       { categorySlug: "startup-tech-partner", serviceSlug: "startup-mvp", label: "Startup MVP" },
       { categorySlug: "build", serviceSlug: "mvp-development", label: "MVP Development" },
@@ -273,7 +283,6 @@ const RAW_BLOG_POSTS = [
       "How to build AI content pipelines that protect brand voice and accuracy.",
     publishedAt: "2026-05-20",
     category: "AI",
-    readMinutes: 8,
     serviceLinks: [
       { categorySlug: "ai-automation", serviceSlug: "ai-content-generation", label: "AI Content Generation" },
       { categorySlug: "ai-automation", serviceSlug: "ai-workflow-automation", label: "AI Workflow Automation" },
@@ -304,7 +313,6 @@ const RAW_BLOG_POSTS = [
       "Lightweight research techniques that inform product decisions without slowing shipping.",
     publishedAt: "2026-05-24",
     category: "Design",
-    readMinutes: 7,
     serviceLinks: [
       { categorySlug: "design", serviceSlug: "ux-research", label: "UX Research" },
       { categorySlug: "design", serviceSlug: "wireframing", label: "Wireframing" },
@@ -335,7 +343,6 @@ const RAW_BLOG_POSTS = [
       "When a logo refresh is enough, and when you need a complete brand system.",
     publishedAt: "2026-05-26",
     category: "Design",
-    readMinutes: 6,
     serviceLinks: [
       { categorySlug: "design", serviceSlug: "branding-visual-identity", label: "Branding & Visual Identity" },
       { categorySlug: "design", serviceSlug: "landing-page-design", label: "Landing Page Design" },
@@ -366,7 +373,6 @@ const RAW_BLOG_POSTS = [
       "Why one team in one repo beats design-to-dev handoffs for zero-to-one and relaunch work.",
     publishedAt: "2026-05-29",
     category: "Product",
-    readMinutes: 8,
     serviceLinks: [
       { categorySlug: "startup-tech-partner", serviceSlug: "end-to-end-product-design-development", label: "End-to-End Product Design & Development" },
       { categorySlug: "design", serviceSlug: "product-design", label: "Product Design" },

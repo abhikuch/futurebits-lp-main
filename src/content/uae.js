@@ -657,3 +657,27 @@ export function getAllUaeServiceCopy() {
     ...getUaeServiceCopy(service),
   }));
 }
+
+/**
+ * UAE service landings kept in search. The other generated /uae/services pages
+ * stay reachable for visitors but are noindexed and left out of the sitemap,
+ * so near-template pages do not read as doorway content.
+ */
+export const UAE_INDEXED_SERVICE_SLUGS = new Set([
+  "chatbot-development",
+  "workflow-automation-software",
+  "ai-agents-development",
+  "rag-application-development",
+  "llm-integration",
+  "internal-tool-development",
+  "dashboard-development",
+  "mvp-development",
+  "saas-development",
+  "website-ux-audit",
+  "ui-ux-design",
+  "product-design",
+]);
+
+export function isUaeServiceIndexed(service) {
+  return UAE_INDEXED_SERVICE_SLUGS.has(service?.slug);
+}

@@ -31,6 +31,7 @@ import {
   resolveCategoryThemeSlug,
   VERTICAL_DECOR_CLASSES,
 } from "@/app/services/themeTokens";
+import { fitDescription, fitTitle } from "@/lib/meta-text";
 
 const CATEGORY_OG_IMAGES = {
   "ai-automation": ASSETS.ogAi,
@@ -111,8 +112,8 @@ export function generateMetadata({ params }) {
   const category = getCategoryBySlug(params.category);
   if (!category) return {};
   const path = `/services/${category.slug}`;
-  const title = `${category.title} Services | ${COMPANY.name}`;
-  const description = `${category.description} Explore service coverage, delivery model, and implementation paths.`;
+  const title = fitTitle(`${category.title} Services | ${COMPANY.name}`);
+  const description = fitDescription(`${category.description} Explore service coverage, delivery model, and implementation paths.`);
   const ogImage = CATEGORY_OG_IMAGES[category.slug] ?? ASSETS.ogAi;
   return {
     title,

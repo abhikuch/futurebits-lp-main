@@ -32,11 +32,11 @@ export default function Feature() {
 
         {/* Content */}
         <div className="flex flex-col items-center w-full">
-          <h1 className="font-montserrat font-bold text-[20px] sm:text-[40px] sm:leading-[52px] lg:leading-[60px] text-center text-white mb-[52px] sm:mb-[82px] 3xl:text-[45px] 3xl:mb-[62px] ">
+          <h2 className="font-montserrat font-bold text-[20px] sm:text-[40px] sm:leading-[52px] lg:leading-[60px] text-center text-white mb-[52px] sm:mb-[82px] 3xl:text-[45px] 3xl:mb-[62px] ">
             Stop running operations on browser tabs.
             <br />
             Run them on systems we build with you.
-          </h1>
+          </h2>
 
           <Link
             href="https://cal.com/futurebits/ai?duration=30"

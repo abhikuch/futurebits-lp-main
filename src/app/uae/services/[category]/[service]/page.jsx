@@ -4,6 +4,8 @@ import UaeServiceGeoPage from "@/components/uae/UaeServiceGeoPage";
 import { ASSETS, COMPANY, SITE_URL, SOCIAL } from "@/config/site";
 import { getUaeServiceLandingBySlugs } from "@/content/uae-service-landings";
 import { SERVICES } from "@/content/services";
+import { isUaeServiceIndexed } from "@/content/uae";
+import { fitDescription, fitTitle } from "@/lib/meta-text";
 
 const CATEGORY_OG_IMAGES = {
   "ai-automation": ASSETS.ogAi,
@@ -24,8 +26,8 @@ export function generateMetadata({ params }) {
   const ogImage = CATEGORY_OG_IMAGES[params.category] ?? ASSETS.ogAi;
   const url = `${SITE_URL}${landing.path}`;
   return {
-    title: landing.metaTitle,
-    description: landing.metaDescription,
+    title: fitTitle(landing.metaTitle),
+    description: fitDescription(landing.metaDescription),
     keywords: landing.keywords,
     metadataBase: new URL(SITE_URL),
     alternates: {
@@ -40,8 +42,8 @@ export function generateMetadata({ params }) {
       type: "website",
       url,
       siteName: COMPANY.name,
-      title: landing.metaTitle,
-      description: landing.metaDescription,
+      title: fitTitle(landing.metaTitle),
+      description: fitDescription(landing.metaDescription),
       images: [
         {
           url: ogImage,
@@ -55,12 +57,12 @@ export function generateMetadata({ params }) {
       card: "summary_large_image",
       site: SOCIAL.twitterHandle,
       creator: SOCIAL.twitterHandle,
-      title: landing.metaTitle,
-      description: landing.metaDescription,
+      title: fitTitle(landing.metaTitle),
+      description: fitDescription(landing.metaDescription),
       images: [ogImage],
     },
     robots: {
-      index: true,
+      index: isUaeServiceIndexed({ slug: params.service }),
       follow: true,
     },
   };

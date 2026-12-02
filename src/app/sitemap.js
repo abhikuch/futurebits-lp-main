@@ -5,7 +5,7 @@ import {
   SERVICES,
   getIndexedServiceDetails,
 } from "@/content/services";
-import { getUaeServicePath } from "@/content/uae";
+import { getUaeServicePath, isUaeServiceIndexed } from "@/content/uae";
 
 /** Frozen lastmod — do not stamp deploy time on every build. */
 export const SITEMAP_FROZEN_LASTMOD = "2026-09-05";
@@ -86,7 +86,7 @@ export default function sitemap() {
     priority: 0.7,
   }));
 
-  const geoServiceDetails = SERVICES.map((service) => ({
+  const geoServiceDetails = SERVICES.filter(isUaeServiceIndexed).map((service) => ({
     url: `${SITE_URL}${getUaeServicePath(service)}`,
     lastModified,
     changeFrequency: "monthly",

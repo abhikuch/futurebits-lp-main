@@ -64,12 +64,12 @@ const FooterCTA = () => {
               />
             </div>
 
-            <h1 
+            <h2 
               className="font-montserrat text-center text-[24px] mt-16 md:text-[40px] md:leading-[54px] xl:text-5xl xl:leading-[66px] font-bold text-white sm:mt-20 max-w-[900px]"
             >
               Markets infrastructure that lets your team focus on edge, not on
               whether the system stayed up overnight.
-            </h1>
+            </h2>
 
             <Link
               href={CAL.markets}

@@ -44,6 +44,7 @@ import {
   resolveDetailThemeKey,
   VERTICAL_DECOR_CLASSES,
 } from "@/app/services/themeTokens";
+import { fitDescription, fitTitle } from "@/lib/meta-text";
 
 const CATEGORY_OG_IMAGES = {
   "ai-automation": ASSETS.ogAi,
@@ -155,8 +156,8 @@ export function generateMetadata({ params }) {
   const ogImage = CATEGORY_OG_IMAGES[params.category] ?? ASSETS.ogAi;
   const geoPath = getUaeServicePath(service);
   return {
-    title: service.metaTitle,
-    description: `${service.metaDescription} Also available for UAE and Gulf teams on a +971 line.`,
+    title: fitTitle(service.metaTitle),
+    description: fitDescription(`${service.metaDescription} Also available for UAE and Gulf teams on a +971 line.`),
     metadataBase: new URL(SITE_URL),
     keywords: [
       service.title,
@@ -180,8 +181,8 @@ export function generateMetadata({ params }) {
       type: "website",
       url: `${SITE_URL}${service.path}`,
       siteName: COMPANY.name,
-      title: service.metaTitle,
-      description: service.metaDescription,
+      title: fitTitle(service.metaTitle),
+      description: fitDescription(service.metaDescription),
       images: [
         {
           url: ogImage,
@@ -195,8 +196,8 @@ export function generateMetadata({ params }) {
       card: "summary_large_image",
       site: SOCIAL.twitterHandle,
       creator: SOCIAL.twitterHandle,
-      title: service.metaTitle,
-      description: service.metaDescription,
+      title: fitTitle(service.metaTitle),
+      description: fitDescription(service.metaDescription),
       images: [ogImage],
     },
     robots: getServiceIndexPolicy(service),
