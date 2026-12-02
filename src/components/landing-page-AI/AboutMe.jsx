@@ -34,6 +34,7 @@ const AboutMe = () => {
                     src={circle || "/placeholder.svg"}
                     alt="Animated Circle"
                     fill
+                    sizes="110px"
                     className="opacity-100 object-contain"
                   />
                 </div>
@@ -58,12 +59,18 @@ const AboutMe = () => {
                 <Image
                   src={AayushImg}
                   alt="Aayush Kucheria"
-                  className=" hidden lg:flex w-full h-full "
+                  width={344}
+                  height={481}
+                  sizes="(max-width: 1024px) 0px, 40vw"
+                  className="hidden lg:flex h-full w-full object-cover"
                 />
                 <Image
                   src={AboutMeImg}
                   alt="Aayush Kucheria"
-                  className=" w-full h-[300px] sm:h-[350px] lg:hidden "
+                  width={300}
+                  height={332}
+                  sizes="(max-width: 1024px) 85vw, 0px"
+                  className="h-[300px] w-full object-cover sm:h-[350px] lg:hidden"
                 />
               </div>
             </div>
@@ -123,6 +130,7 @@ const AboutMe = () => {
                   src={circle || "/placeholder.svg"}
                   alt="Animated Circle"
                   fill
+                  sizes="(max-width: 640px) 200px, 300px"
                   className="opacity-100 object-contain"
                 />
               </div>

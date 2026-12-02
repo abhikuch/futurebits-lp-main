@@ -39,8 +39,9 @@ const Hero = () => {
                 key={profile.img.src}
                 src={profile.img}
                 alt={profile.alt}
-                width={1000}
-                height={1000}
+                width={90}
+                height={90}
+                sizes="45px"
                 className="w-[30px] sm:w-[35px] lg:w-[45px] aspect-square rounded-full object-cover"
               />
             ))}

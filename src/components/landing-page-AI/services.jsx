@@ -60,7 +60,9 @@ const ServiceCard = ({
             alt={`${title} illustration`}
             width={500}
             height={300}
+            sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 500px"
             className="w-full rounded-lg"
+            loading="lazy"
           />
         </div>
       </div>
@@ -170,6 +172,7 @@ const ServicesSection = () => {
                   src={circle || "/placeholder.svg"}
                   alt="Animated Circle"
                   fill
+                  sizes="(max-width: 640px) 150px, (max-width: 768px) 268px, 536px"
                   className="opacity-100 object-contain"
                 />
               </div>

@@ -1,7 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Image from "next/image";
-import Particles from "@/components/ui/particles";
 import ImgHero from "@/assets/design/light.webp";
 import Hero from "@/components/design/hero";
 import PortfolioWrapper from "@/components/design/portfolio-wrapper";
@@ -18,6 +18,10 @@ import ProofBand from "@/components/shared/ProofBand";
 import { CAL } from "@/config/site";
 import LazyMount from "@/components/ui/lazy-mount";
 
+const Particles = dynamic(() => import("@/components/ui/particles"), {
+  ssr: false,
+});
+
 export default function DesignPage() {
   return (
     <section className="w-full bg-[#08081E]">
@@ -28,22 +32,12 @@ export default function DesignPage() {
         <div className="absolute !z-20 w-[300px] top-[60px] sm:w-[500px] sm:top-[60px] lg:w-[800px] mx-auto h-[200px]">
           <LazyMount fallbackClassName="h-[200px] w-full">
             <Particles
-              quantity={15}
+              quantity={12}
               ease={80}
               vx={0.1}
               vy={0.2}
-              refresh
               size={0.4}
-              className="!z-40 hidden sm:block inset-0"
-            />
-            <Particles
-              quantity={15}
-              ease={80}
-              vx={0.1}
-              vy={0.2}
-              refresh
-              size={0.1}
-              className="!z-40 block sm:hidden inset-0"
+              className="!z-40 inset-0"
             />
           </LazyMount>
         </div>
@@ -51,12 +45,13 @@ export default function DesignPage() {
         <div className="max-w-[1000px] w-full absolute -top-8 left-0 right-0 mx-auto h-full">
           <div className="fb-page-hero-enter absolute top-[85px] sm:top-[70px] xl:top-[75px] left-0 z-[5] w-full h-full">
             <Image
-              src={ImgHero.src}
-              width={1000}
-              height={1000}
+              src={ImgHero}
+              width={1108}
+              height={734}
               alt=""
               aria-hidden="true"
-              className="z-0 w-full"
+              className="z-0 w-full h-auto"
+              sizes="(max-width: 1000px) 100vw, 1000px"
               priority
             />
           </div>

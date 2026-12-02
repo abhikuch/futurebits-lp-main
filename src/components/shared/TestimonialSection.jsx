@@ -66,6 +66,7 @@ function TestimonialMeta({ item }) {
         alt={item.author}
         width={46}
         height={46}
+        sizes="46px"
         className="h-[46px] w-[46px] rounded-full object-cover"
       />
       <div>

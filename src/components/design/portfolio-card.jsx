@@ -134,11 +134,13 @@ const ReviewCard = ({ img, live, txt }) => {
     >
       <div className="rounded-xl overflow-hidden">
         <Image
-          src={img.src}
+          src={img}
           alt={live}
           className="w-full object-contain"
-          width={400}
-          height={400}
+          width={1200}
+          height={853}
+          sizes="(max-width: 768px) 300px, 563px"
+          loading="lazy"
         />
       </div>
     </div>

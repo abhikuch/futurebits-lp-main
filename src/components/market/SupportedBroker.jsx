@@ -1,9 +1,9 @@
 "use client";
 import React from "react";
-import IndianMarket from "@/assets/market/Indian_Markets.svg";
-import UsMarket from "@/assets/market/US Markets.svg";
-import Forex from "@/assets/market/Forex.svg";
-import Crypto from "@/assets/market/Crypto.svg";
+import IndianMarket from "@/assets/market/indian-markets.webp";
+import UsMarket from "@/assets/market/us-markets.webp";
+import Forex from "@/assets/market/forex.webp";
+import Crypto from "@/assets/market/crypto.webp";
 import Image from "next/image";
 import ShimerButton from "./ShimerButton";
 import Link from "next/link";
@@ -73,7 +73,10 @@ const BrokerCircle = ({ image, title }) => {
         <Image
           src={image}
           alt={title}
-          className="absolute inset-0 w-full h-full object-contain"
+          width={200}
+          height={200}
+          sizes="200px"
+          className="absolute inset-0 h-full w-full object-contain"
         />
       </div>
     </div>
@@ -172,9 +175,9 @@ const SupportedBroker = () => {
                 </h3>
 
                 <div className="flex flex-wrap justify-center sm:justify-start gap-[6px] max-w-[280px] sm:max-w-none mx-auto sm:mx-0">
-                  {category.brokers.slice(0, 10).map((broker, i) => (
+                  {category.brokers.slice(0, 10).map((broker) => (
                     <span
-                      key={i}
+                      key={broker}
                       className="px-[10px] py-[5px] text-sm text-[#FFFFFF80] border border-[#FFFFFF24] rounded-[20px] hover:scale-110 transition-transform duration-200 cursor-pointer"
                     >
                       {broker}
