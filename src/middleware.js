@@ -6,11 +6,19 @@ const STATIC_FILE = /\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|json|js|css|woff
 
 const BARE_HOST = "futurebits.tech";
 const CANONICAL_ORIGIN = "https://www.futurebits.tech";
+// Domain-ownership verification files must return HTTP 200 directly on the bare host.
+const BARE_HOST_PASSTHROUGH_PATHS = new Set([
+  "/openai-business-profile-92f284dcbda8ef1e601f05e2625a9fa001121e8ac069217f89a779c3df4f13d8.html",
+]);
 
 export function middleware(request) {
   // Do not pass inbound request headers into NextResponse.next()/rewrite().
   // CVE-2025-57822: reflecting those headers can enable SSRF when self-hosted.
   const { pathname, search } = request.nextUrl;
+
+  if (BARE_HOST_PASSTHROUGH_PATHS.has(pathname)) {
+    return NextResponse.next();
+  }
 
   // One canonical host: send the bare domain to www with a permanent redirect.
   const host = (request.headers.get("host") || "").toLowerCase().split(":")[0];
